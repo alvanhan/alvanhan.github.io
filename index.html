@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alvan Hanani — Fullstack &amp; Backend Software Engineer</title>
+  <title>Alvan Hanani | Fullstack &amp; Backend Software Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Alvan Hanani, Fullstack &amp; Backend Developer with 5+ years of experience building scalable banking, insurtech, and national-scale enterprise platforms."
+    content="Portfolio of Alvan Hanani, Fullstack &amp; Backend Software Engineer with 5+ years of experience in banking, insurtech, and national scale platforms."
   />
-  <meta property="og:title" content="Alvan Hanani — Fullstack &amp; Backend Software Engineer" />
+  <meta property="og:title" content="Alvan Hanani | Fullstack &amp; Backend Software Engineer" />
   <meta
     property="og:description"
-    content="5+ years building high-performance systems across Banking, Insurtech, and Enterprise platforms. Java Spring Boot, Node.js, Laravel, Python, Rust, Angular &amp; React."
+    content="5+ years shipping production systems in banking, insurtech, and enterprise platforms. Java Spring Boot, Node.js, Laravel, Python, Rust, Angular &amp; React."
   />
   <meta property="og:type" content="website" />
 
@@ -60,8 +60,7 @@
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
+      if (saved === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
@@ -78,20 +77,24 @@
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 border-b border-rule dark:border-charcoal-rule bg-paper/90 dark:bg-charcoal/90 backdrop-blur-md">
     <div class="max-w-[1060px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
-      <a href="#top" class="inline-flex items-baseline gap-2.5 whitespace-nowrap group">
-        <span class="font-serif text-[1.15rem] font-medium tracking-[-0.01em] group-hover:text-forest dark:group-hover:text-sage transition-colors">
-          Alvan Hanani
+      <a href="#top" class="inline-flex items-center gap-2.5 whitespace-nowrap group">
+        <span class="w-7 h-7 rounded-full overflow-hidden border border-rule-strong dark:border-[#3a3f3a] shrink-0">
+          <img
+            src="assets/images/profile/56665218.jpg"
+            alt="Alvan Hanani"
+            class="w-full h-full object-cover object-center scale-125"
+          />
         </span>
-        <span class="hidden sm:inline font-mono text-[0.72rem] text-ink-faint tracking-wide">
-          Software Engineer
+        <span class="font-serif text-[1.12rem] font-medium tracking-[-0.01em] group-hover:text-forest dark:group-hover:text-sage transition-colors">
+          Alvan Hanani
         </span>
       </a>
 
       <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
-        <a href="#work" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Selected Work</a>
+        <a href="#work" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Work</a>
+        <a href="#companies" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Companies</a>
         <a href="#experience" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Experience</a>
         <a href="#stack" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Stack</a>
-        <a href="#education" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Education</a>
         <a href="#contact" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Contact</a>
       </nav>
 
@@ -118,66 +121,82 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section id="top" class="pt-14 pb-12 md:pt-20 md:pb-16 border-b border-rule dark:border-charcoal-rule">
+    <!-- Hero: Clean, personal, asymmetric editorial layout -->
+    <section id="top" class="pt-12 pb-12 md:pt-18 md:pb-16 border-b border-rule dark:border-charcoal-rule">
       <div class="max-w-[1060px] mx-auto px-6">
-        <div class="reveal flex flex-wrap items-center gap-2 font-mono text-[0.78rem] text-ink-muted dark:text-[#a6a39a] mb-6">
-          <span>Bandung, Indonesia</span>
-          <span class="text-rule-strong dark:text-[#3a3f3a]" aria-hidden="true">·</span>
-          <span>5+ Years Experience</span>
-          <span class="text-rule-strong dark:text-[#3a3f3a]" aria-hidden="true">·</span>
-          <span>Banking, Insurtech &amp; Enterprise</span>
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_270px] gap-10 md:gap-12 items-center mb-12">
+          <!-- Left: Direct, human introduction -->
+          <div>
+            <p class="reveal font-mono text-xs uppercase tracking-[0.08em] text-forest dark:text-sage mb-3">
+              Fullstack &amp; Backend Engineer
+            </p>
 
-        <h1 class="reveal reveal-delay-1 font-serif font-normal text-[clamp(2.15rem,4.6vw,3.5rem)] leading-[1.12] tracking-[-0.022em] max-w-[24ch] mb-6">
-          Fullstack &amp; backend engineer building resilient systems for
-          <em class="italic text-forest dark:text-sage">high-volume data</em> and
-          <em class="italic text-forest dark:text-sage">national-scale platforms</em>.
-        </h1>
+            <h1 class="reveal reveal-delay-1 font-serif font-normal text-[clamp(2.4rem,5vw,3.85rem)] leading-[1.06] tracking-[-0.025em] mb-5">
+              Alvan Hanani
+            </h1>
 
-        <p class="reveal reveal-delay-2 text-[1.04rem] leading-[1.72] text-ink-muted dark:text-[#a6a39a] max-w-[64ch] mb-8">
-          I'm Alvan Hanani. Over the past five years, I've modernized legacy banking and insurance
-          cores, migrated monoliths serving 12M+ users to microservices, and engineered custom data
-          pipelines in Rust, Java Spring Boot, Node.js, Laravel, and Python.
-        </p>
+            <p class="reveal reveal-delay-2 text-[1.05rem] leading-[1.72] text-ink-muted dark:text-[#a6a39a] max-w-[56ch] mb-7">
+              Software engineer with 5+ years of experience shipping web applications, backend
+              services, and high volume data pipelines across banking, insurtech, and national
+              platforms. Working daily with Java Spring Boot, Node.js, Laravel, Python, Rust, and
+              Angular/React.
+            </p>
 
-        <div class="reveal reveal-delay-3 flex flex-wrap items-center gap-3 mb-12">
-          <a
-            href="#work"
-            class="inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded bg-forest text-paper dark:bg-sage dark:text-[#101412] hover:opacity-90 transition-opacity"
-          >
-            View Selected Work
-          </a>
-          <a
-            href="#contact"
-            class="inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
-          >
-            Get in touch
-          </a>
-          <a
-            href="https://github.com/alvanhan"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
-          >
-            GitHub <span class="opacity-65 text-xs" aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/alvan-hanani"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
-          >
-            LinkedIn <span class="opacity-65 text-xs" aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="Alvan Hanani-resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
-          >
-            Resume <span class="opacity-65 text-xs" aria-hidden="true">↓</span>
-          </a>
+            <div class="reveal reveal-delay-3 flex flex-wrap items-center gap-2.5">
+              <a
+                href="#work"
+                class="inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded bg-forest text-paper dark:bg-sage dark:text-[#101412] hover:opacity-90 transition-opacity"
+              >
+                Selected Work
+              </a>
+              <a
+                href="Alvan Hanani-resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
+              >
+                Resume <span class="opacity-65 text-xs" aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="https://github.com/alvanhan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
+              >
+                GitHub <span class="opacity-65 text-xs" aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/alvan-hanani"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
+              >
+                LinkedIn <span class="opacity-65 text-xs" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Circular portrait + grounded profile card -->
+          <aside class="reveal reveal-delay-2 profile-card">
+            <div class="profile-avatar-wrap">
+              <img
+                src="assets/images/profile/56665218.jpg"
+                alt="Portrait of Alvan Hanani"
+                class="profile-avatar"
+              />
+            </div>
+
+            <dl class="profile-facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>Bandung, Indonesia</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Backend · Systems · ETL</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
 
         <dl class="reveal reveal-delay-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t border-rule dark:border-charcoal-rule" aria-label="Key career metrics">
@@ -253,40 +272,40 @@
             <p class="text-ink-muted dark:text-[#a6a39a] mb-5">
               Architected <strong>Pipecore</strong>, a custom Rust bulk Excel ingestion engine
               processing 500,000+ rows with JSON schema validation; reengineered 4M+ record
-              reporting exports (cutting time from 10 minutes to 1–2 minutes); built a real-time
+              reporting exports (cutting time from 10 minutes to 1 to 2 minutes); built a realtime
               Pentaho Carte API ETL monitoring portal; and modernized internal Hajj, OPGD, and HR
               eLearning platforms into decoupled Java Spring Boot and Angular services.
             </p>
 
             <!-- Carousel: Bank Mega Syariah -->
-            <div class="carousel" data-carousel data-title="PT Bank Mega Syariah — Internal Banking Portals">
+            <div class="carousel" data-carousel data-title="PT Bank Mega Syariah: Internal Banking Portals">
               <div class="carousel-stage">
                 <div class="carousel-track">
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/bank/bank-1.jpeg"
-                      alt="Bank Mega Syariah — Pelaporan BMS Management Information System"
+                      alt="Bank Mega Syariah: Pelaporan BMS Management Information System"
                       loading="eager"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/bank/bank-2.jpeg"
-                      alt="Bank Mega Syariah — Internal Portal Interface 2"
+                      alt="Bank Mega Syariah: Internal Portal Interface 2"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/bank/bank-3.jpeg"
-                      alt="Bank Mega Syariah — Internal Portal Interface 3"
+                      alt="Bank Mega Syariah: Internal Portal Interface 3"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/bank/bank-4.jpeg"
-                      alt="Bank Mega Syariah — Internal Portal Interface 4"
+                      alt="Bank Mega Syariah: Internal Portal Interface 4"
                       loading="lazy"
                     />
                   </figure>
@@ -322,7 +341,7 @@
               <div>
                 <p class="font-mono text-xs text-ink-faint mb-1">PT Rahadhyan Integrasi Nusantara · National Platform</p>
                 <h3 class="font-serif text-[1.35rem] font-medium leading-snug tracking-[-0.01em]">
-                  AyoPramuka Kwarnas — Microservices Migration
+                  AyoPramuka Kwarnas: Microservices Migration
                 </h3>
               </div>
               <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded tabular-nums">
@@ -338,27 +357,27 @@
             </p>
 
             <!-- Carousel: AyoPramuka -->
-            <div class="carousel" data-carousel data-title="AyoPramuka Kwarnas — National Platform">
+            <div class="carousel" data-carousel data-title="AyoPramuka Kwarnas: National Platform">
               <div class="carousel-stage">
                 <div class="carousel-track">
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/rahadyan/ayopramuka-1.jpeg"
-                      alt="AyoPramuka Kwarnas — Google Play Store Listing"
+                      alt="AyoPramuka Kwarnas: Google Play Store Listing"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/rahadyan/ayopramuka-2.jpeg"
-                      alt="AyoPramuka Kwarnas — Platform View 2"
+                      alt="AyoPramuka Kwarnas: Platform View 2"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/rahadyan/ayopramuka-3.jpeg"
-                      alt="AyoPramuka Kwarnas — Platform View 3"
+                      alt="AyoPramuka Kwarnas: Platform View 3"
                       loading="lazy"
                     />
                   </figure>
@@ -393,7 +412,7 @@
               <div>
                 <p class="font-mono text-xs text-ink-faint mb-1">PT Vodjo Teknologi Indonesia · Capital Markets</p>
                 <h3 class="font-serif text-[1.35rem] font-medium leading-snug tracking-[-0.01em]">
-                  Mirae Asset Sekuritas — Enterprise CMS &amp; RESTful API
+                  Mirae Asset Sekuritas: Enterprise CMS &amp; RESTful API
                 </h3>
               </div>
               <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded">
@@ -403,25 +422,25 @@
             <p class="text-ink-muted dark:text-[#a6a39a] mb-5">
               Built a scalable CMS and RESTful API backend for Mirae Asset Sekuritas using Node.js
               and Strapi, delivering custom content builder, whistleblowing reporting, ticketing,
-              event scheduling, and data reporting modules engineered for seamless long-term
+              event scheduling, and data reporting modules engineered for seamless long term
               handover to the client's internal engineering team.
             </p>
 
             <!-- Carousel: Mirae Sekuritas -->
-            <div class="carousel" data-carousel data-title="Mirae Asset Sekuritas — Enterprise CMS & Web">
+            <div class="carousel" data-carousel data-title="Mirae Asset Sekuritas: Enterprise CMS & Web">
               <div class="carousel-stage">
                 <div class="carousel-track">
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/vodjo/sekuritas/mirae-1.jpeg"
-                      alt="Mirae Asset Sekuritas — Public Platform Overview"
+                      alt="Mirae Asset Sekuritas: Public Platform Overview"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/vodjo/sekuritas/mirae-2.jpeg"
-                      alt="Mirae Asset Sekuritas — Platform Modules"
+                      alt="Mirae Asset Sekuritas: Platform Modules"
                       loading="lazy"
                     />
                   </figure>
@@ -456,50 +475,50 @@
               <div>
                 <p class="font-mono text-xs text-ink-faint mb-1">PT Vodjo Teknologi Indonesia · Booking &amp; Payments</p>
                 <h3 class="font-serif text-[1.35rem] font-medium leading-snug tracking-[-0.01em]">
-                  Beach Padel Club — Real-Time Booking &amp; Payment Platform
+                  Beach Padel Club: Realtime Booking &amp; Payment Platform
                 </h3>
               </div>
               <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded">
-                Real-time APIs
+                Realtime APIs
               </span>
             </header>
             <p class="text-ink-muted dark:text-[#a6a39a] mb-5">
               Engineered Express.js and Redis RESTful APIs powering both the web CMS dashboard and
-              mobile application for Beach Padel Club—supporting real-time court scheduling,
-              rescheduling, and add-on bookings for coaching, rackets, and lockers, alongside
+              mobile application for Beach Padel Club, supporting realtime court scheduling,
+              rescheduling, and addon bookings for coaching, rackets, and lockers, alongside
               Xendit and DOKU Wallet payment gateway integrations. Also delivered Python/FastAPI +
               MongoDB APIs for Sam Rumah (Malaysia).
             </p>
 
             <!-- Carousel: Beach Padel Club -->
-            <div class="carousel" data-carousel data-title="Beach Padel Club — Web CMS & Booking Platform">
+            <div class="carousel" data-carousel data-title="Beach Padel Club: Web CMS & Booking Platform">
               <div class="carousel-stage">
                 <div class="carousel-track">
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/vodjo/padel/padel-1.jpeg"
-                      alt="Beach Padel Club — Admin Portal Login"
+                      alt="Beach Padel Club: Admin Portal Login"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/vodjo/padel/padel-2.jpeg"
-                      alt="Beach Padel Club — Dashboard & Scheduling"
+                      alt="Beach Padel Club: Dashboard & Scheduling"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/vodjo/padel/padel-3.jpeg"
-                      alt="Beach Padel Club — Booking Management"
+                      alt="Beach Padel Club: Booking Management"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/vodjo/padel/padel-4.jpeg"
-                      alt="Beach Padel Club — Add-ons & Operations"
+                      alt="Beach Padel Club: Addons & Operations"
                       loading="lazy"
                     />
                   </figure>
@@ -534,7 +553,7 @@
               <div>
                 <p class="font-mono text-xs text-ink-faint mb-1">PT Salvus Inti · Insurtech</p>
                 <h3 class="font-serif text-[1.35rem] font-medium leading-snug tracking-[-0.01em]">
-                  SPECTRUM — Elasticsearch Contract Portal &amp; DDD Architecture
+                  SPECTRUM: Elasticsearch Contract Portal &amp; DDD Architecture
                 </h3>
               </div>
               <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded">
@@ -542,35 +561,35 @@
               </span>
             </header>
             <p class="text-ink-muted dark:text-[#a6a39a] mb-5">
-              Engineered a high-speed data search portal and scheduled sync pipeline with Laravel
+              Engineered a high speed data search portal and scheduled sync pipeline with Laravel
               and Elasticsearch to resolve reporting bottlenecks across heavily joined tables and
-              BigQuery. Led the migration from standard MVC to Domain-Driven Design (DDD) with a
+              BigQuery. Led the migration from standard MVC to Domain Driven Design (DDD) with a
               reusable boilerplate, and architected a NestJS + Redis intermediary API layer
               connecting external client portals to core insurance operations.
             </p>
 
             <!-- Carousel: Salvus Inti -->
-            <div class="carousel" data-carousel data-title="PT Salvus Inti — SPECTRUM Insurtech Platform">
+            <div class="carousel" data-carousel data-title="PT Salvus Inti: SPECTRUM Insurtech Platform">
               <div class="carousel-stage">
                 <div class="carousel-track">
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/salvus/salvus-1.jpeg"
-                      alt="PT Salvus Inti — SPECTRUM Superadministration Portal"
+                      alt="PT Salvus Inti: SPECTRUM Superadministration Portal"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/salvus/salvus-2.jpeg"
-                      alt="PT Salvus Inti — SPECTRUM Portal Screen 2"
+                      alt="PT Salvus Inti: SPECTRUM Portal Screen 2"
                       loading="lazy"
                     />
                   </figure>
                   <figure class="carousel-slide">
                     <img
                       src="assets/images/salvus/salvus-3.jpeg"
-                      alt="PT Salvus Inti — SPECTRUM Portal Screen 3"
+                      alt="PT Salvus Inti: SPECTRUM Portal Screen 3"
                       loading="lazy"
                     />
                   </figure>
@@ -596,10 +615,86 @@
               <li class="tag-pill">BigQuery</li>
               <li class="tag-pill">NestJS</li>
               <li class="tag-pill">Redis</li>
-              <li class="tag-pill">Domain-Driven Design</li>
+              <li class="tag-pill">Domain Driven Design</li>
             </ul>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Companies Logo Wall (right after Selected Systems) -->
+    <section id="companies" class="py-14 md:py-16 border-b border-rule dark:border-charcoal-rule bg-paper-subtle/55 dark:bg-charcoal-surface/50 scroll-mt-16">
+      <div class="max-w-[1060px] mx-auto px-6">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-forest dark:text-sage mb-1">
+              Companies &amp; Teams
+            </p>
+            <h2 class="font-serif text-[1.5rem] font-medium tracking-[-0.015em] leading-tight">
+              Organizations I've worked with
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-ink-faint">
+            Banking · Agency · National Tech · Insurtech
+          </p>
+        </div>
+
+        <ul class="reveal logo-wall" aria-label="Companies Alvan Hanani has worked with">
+          <li class="logo-card">
+            <div class="logo-frame">
+              <img
+                src="assets/images/company/Logo_bank_mega_syariah_new.png"
+                alt="PT Bank Mega Syariah"
+                loading="lazy"
+              />
+            </div>
+            <span class="logo-name">Bank Mega Syariah</span>
+          </li>
+
+          <li class="logo-card">
+            <div class="logo-frame">
+              <img
+                src="assets/images/company/vodjo-logo-black.png"
+                alt="PT Vodjo Teknologi Indonesia"
+                loading="lazy"
+              />
+            </div>
+            <span class="logo-name">Vodjo Teknologi</span>
+          </li>
+
+          <li class="logo-card">
+            <div class="logo-frame">
+              <img
+                src="assets/images/company/rin.png"
+                alt="PT Rahadhyan Integrasi Nusantara"
+                loading="lazy"
+              />
+            </div>
+            <span class="logo-name">Rahadhyan Integrasi</span>
+          </li>
+
+          <li class="logo-card">
+            <div class="logo-frame">
+              <img
+                src="assets/images/company/PT-SALVUS-INTI-1.png"
+                alt="PT Salvus Inti"
+                loading="lazy"
+              />
+            </div>
+            <span class="logo-name">Salvus Inti</span>
+          </li>
+
+          <li class="logo-card">
+            <div class="logo-frame">
+              <img
+                src="assets/images/magang/five-code-development-pt-lima-kode-teknologi-.png"
+                alt="Five Code Development (PT Lima Kode Teknologi)"
+                loading="lazy"
+              />
+            </div>
+            <span class="logo-name">Five Code Dev</span>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -624,17 +719,17 @@
                 <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Fullstack Developer</h3>
                 <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Bank Mega Syariah · Jakarta, Indonesia</p>
               </div>
-              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">May 2026 — Present</time>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">May 2026 to May 2027</time>
             </div>
             <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
               <li>
                 Architected and built <strong class="font-medium text-ink dark:text-bone">Pipecore</strong>, a custom Rust engine for bulk Excel import/export with JSON schema validation and direct database ingestion processing 500,000+ records.
               </li>
               <li>
-                Engineered a real-time ETL job monitoring portal integrated with production Pentaho servers via Carte APIs with node-by-node status visibility, log retrieval, and direct rerun controls.
+                Engineered a realtime ETL job monitoring portal integrated with production Pentaho servers via Carte APIs with node by node status visibility, log retrieval, and direct rerun controls.
               </li>
               <li>
-                Reengineered bulk Excel exports using PHP streaming, SQL cursors, ExcelJS, and automated ZIP archiving to handle 4M+ records and cut export duration by 80% (10 min → 1–2 min).
+                Reengineered bulk Excel exports using PHP streaming, SQL cursors, ExcelJS, and automated ZIP archiving to handle 4M+ records and cut export duration by 80% (10 min to 1 to 2 min).
               </li>
               <li>
                 Revamped the legacy PHP Hajj management system into decoupled Java Spring Boot backend and Angular frontend services, built the OPGD monitoring dashboard frontend, and modernized internal HR eLearning systems.
@@ -648,7 +743,7 @@
                 <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Backend Developer</h3>
                 <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Vodjo Teknologi Indonesia · Remote, Bandung</p>
               </div>
-              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Nov 2025 — Sep 2026</time>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Nov 2025 to Sep 2026</time>
             </div>
             <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
               <li>
@@ -658,10 +753,10 @@
                 Integrated payment gateway workflows starting with Xendit and transitioned swiftly to DOKU Wallet to resolve approval constraints without transaction disruption.
               </li>
               <li>
-                Developed Python, FastAPI, and MongoDB mobile APIs for <strong class="font-medium text-ink dark:text-bone">Sam Rumah</strong> (Malaysia) in cross-border collaboration with Malaysian engineers.
+                Developed Python, FastAPI, and MongoDB mobile APIs for <strong class="font-medium text-ink dark:text-bone">Sam Rumah</strong> (Malaysia) in cross border collaboration with Malaysian engineers.
               </li>
               <li>
-                Engineered Express.js and Redis RESTful APIs powering web CMS and mobile apps for <strong class="font-medium text-ink dark:text-bone">Beach Padel Club</strong> with real-time scheduling, rescheduling, and add-on bookings.
+                Engineered Express.js and Redis RESTful APIs powering web CMS and mobile apps for <strong class="font-medium text-ink dark:text-bone">Beach Padel Club</strong> with realtime scheduling, rescheduling, and addon bookings.
               </li>
             </ul>
           </li>
@@ -672,17 +767,17 @@
                 <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Backend Developer</h3>
                 <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Rahadhyan Integrasi Nusantara · Bandung, Indonesia</p>
               </div>
-              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Aug 2024 — Sep 2025</time>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Aug 2024 to Sep 2025</time>
             </div>
             <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
               <li>
                 Spearheaded the migration of <strong class="font-medium text-ink dark:text-bone">AyoPramuka</strong> (12M+ users across 34+ provinces) from a Laravel monolith to distributed NestJS microservices, eliminating outages during 10,000+ concurrent user spikes.
               </li>
               <li>
-                Engineered and integrated 3 core high-traffic NestJS microservices supporting 5,000 to 55,000+ active users per feature with zero downtime.
+                Engineered and integrated 3 core high traffic NestJS microservices supporting 5,000 to 55,000+ active users per feature with zero downtime.
               </li>
               <li>
-                Implemented entity and interaction activity logging with Datadog and Grafana inside a Jenkins CI/CD pipeline for real-time distributed observability.
+                Implemented entity and interaction activity logging with Datadog and Grafana inside a Jenkins CI/CD pipeline for realtime distributed observability.
               </li>
             </ul>
           </li>
@@ -690,10 +785,10 @@
           <li class="reveal pt-8">
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-3.5">
               <div>
-                <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Full-Stack Developer</h3>
+                <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Fullstack Developer</h3>
                 <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Salvus Inti · Jakarta, Indonesia</p>
               </div>
-              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Jul 2021 — Jul 2024</time>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Jul 2021 to Jul 2024</time>
             </div>
             <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
               <li>
@@ -703,7 +798,7 @@
                 Engineered a Laravel and Elasticsearch search portal and sync pipeline over heavily joined tables and BigQuery to query millions of contracts in seconds.
               </li>
               <li>
-                Led the migration from standard MVC to Domain-Driven Design (DDD) with a reusable boilerplate, and architected a NestJS + Redis intermediary service with database-backed queues.
+                Led the migration from standard MVC to Domain Driven Design (DDD) with a reusable boilerplate, and architected a NestJS + Redis intermediary service with database backed queues.
               </li>
             </ul>
           </li>
@@ -747,7 +842,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
             <dt class="font-mono text-xs text-ink-faint pt-0.5">Architecture</dt>
-            <dd>Microservices, Domain-Driven Design (DDD), Distributed Systems, Legacy Modernization</dd>
+            <dd>Microservices, Domain Driven Design (DDD), Distributed Systems, Legacy Modernization</dd>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
             <dt class="font-mono text-xs text-ink-faint pt-0.5">DevOps &amp; Observability</dt>
@@ -755,7 +850,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 pt-4">
             <dt class="font-mono text-xs text-ink-faint pt-0.5">Integrations &amp; Domain</dt>
-            <dd>Xendit, Midtrans, DOKU Wallet, Core Banking Reporting, Enterprise HR &amp; E-Learning, FSD / ERD / PRD</dd>
+            <dd>Xendit, Midtrans, DOKU Wallet, Core Banking Reporting, Enterprise HR &amp; eLearning, FSD / ERD / PRD</dd>
           </div>
         </dl>
       </div>
@@ -779,15 +874,15 @@
                 University of Informatics and Business Indonesia · Bandung, Indonesia
               </p>
             </div>
-            <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Oct 2022 — Feb 2026</time>
+            <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Oct 2022 to Feb 2026</time>
           </div>
           <p class="inline-block font-mono text-xs text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded mb-3.5">
             GPA 3.75 / 4.00
           </p>
           <p class="text-ink-muted dark:text-[#a6a39a]">
             Focused on Machine Learning and Deep Learning within Natural Language Processing (NLP),
-            specifically <strong class="font-medium text-ink dark:text-bone">Aspect-Based Sentiment Analysis (ABSA)</strong>—exploring
-            fine-grained aspect-level opinion extraction, text preprocessing pipelines, and NLP
+            specifically <strong class="font-medium text-ink dark:text-bone">Aspect Based Sentiment Analysis (ABSA)</strong>, exploring
+            fine grained aspect level opinion extraction, text preprocessing pipelines, and NLP
             model evaluation for local language processing.
           </p>
         </article>
@@ -861,7 +956,7 @@
                 href="tel:+6285155151576"
                 class="font-medium hover:text-forest dark:hover:text-sage transition-colors"
               >
-                +62 851-5515-1576
+                +62 851 5515 1576
               </a>
             </div>
 

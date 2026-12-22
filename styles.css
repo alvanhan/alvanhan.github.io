@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Alvan Hanani — Classic Modern Editorial Styles, Carousel & Lightbox
+   Alvan Hanani — Classic Modern Editorial Styles, Profile, Logos & Lightbox
    Works alongside Tailwind CDN with zero build step
    ========================================================================== */
 
@@ -49,6 +49,175 @@
 
 .nav-link.is-active::after {
   transform: scaleX(1);
+}
+
+/* Hero Profile Portrait Card
+   -------------------------------------------------------------------------- */
+.profile-card {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background-color: var(--surface);
+  padding: 1.5rem 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  transition: border-color 220ms ease, transform 240ms ease;
+}
+
+.profile-card:hover {
+  border-color: var(--rule-strong);
+}
+
+.profile-avatar-wrap {
+  width: 148px;
+  height: 148px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 2px solid var(--rule-strong);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.35);
+  transition: border-color 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-card:hover .profile-avatar-wrap {
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+.profile-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.18);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-card:hover .profile-avatar {
+  transform: scale(1.23);
+}
+
+.profile-facts {
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.profile-facts dt {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+.profile-facts dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--text);
+  text-align: right;
+}
+
+/* Company Logo Wall (Sponsor / Partner Style)
+   -------------------------------------------------------------------------- */
+.logo-wall {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 1rem 0.85rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: default;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-theme='dark'] .logo-card {
+  background-color: #f4f2ec;
+  border-color: #343834;
+}
+
+.logo-frame {
+  width: 100%;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.35rem;
+}
+
+.logo-frame img {
+  max-width: 100%;
+  max-height: 50px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(0.72);
+  transform: scale(0.97);
+  transition:
+    filter 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-name {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  color: #6b6961;
+  text-align: center;
+  letter-spacing: 0.01em;
+  transition: color 220ms ease;
+}
+
+.logo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.28);
+}
+
+.logo-card:hover .logo-frame img {
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.06);
+}
+
+.logo-card:hover .logo-name {
+  color: #181816;
+}
+
+@media (max-width: 900px) {
+  .logo-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .logo-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Compact stack tags */
@@ -435,7 +604,9 @@
   .carousel-slide img,
   .nav-link::after,
   .lightbox,
-  .lightbox-dialog {
+  .lightbox-dialog,
+  .logo-card,
+  .logo-frame img {
     opacity: 1;
     transform: none;
     transition: none;
