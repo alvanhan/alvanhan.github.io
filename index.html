@@ -1,317 +1,695 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alvan Hanani - Backend Developer</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alvan Hanani — Fullstack &amp; Backend Software Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Alvan Hanani, Fullstack &amp; Backend Developer with 5+ years of experience building scalable banking, insurtech, and national-scale enterprise platforms."
+  />
+  <meta property="og:title" content="Alvan Hanani — Fullstack &amp; Backend Software Engineer" />
+  <meta
+    property="og:description"
+    content="5+ years building high-performance systems across Banking, Insurtech, and Enterprise platforms. Java Spring Boot, Node.js, Laravel, Python, Rust, Angular &amp; React."
+  />
+  <meta property="og:type" content="website" />
 
-    <!-- React & Babel -->
-    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
 
-    <style>
-        :root {
-            --mouse-x: 50%;
-            --mouse-y: 50%;
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0f172a; /* slate-900 */
-            color: #94a3b8; /* slate-400 */
-        }
-        /* Spotlight Cursor Effect */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            background: radial-gradient(
-                600px circle at var(--mouse-x) var(--mouse-y),
-                rgba(29, 78, 216, 0.15),
-                transparent 80%
-            );
-            transition: background 0.2s ease-out;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #334155;
-        }
-    </style>
+  <!-- Tailwind CSS via CDN (zero build step for Cloudflare Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            paper: '#f7f5f0',
+            'paper-subtle': '#efece4',
+            surface: '#fcfbf8',
+            ink: '#181816',
+            'ink-muted': '#57564f',
+            'ink-faint': '#7b7970',
+            rule: '#dfdbd0',
+            'rule-strong': '#c8c3b5',
+            forest: '#1d4d3e',
+            'forest-soft': '#e6efe9',
+            charcoal: '#131413',
+            'charcoal-surface': '#181a18',
+            'charcoal-rule': '#282b28',
+            bone: '#edeae2',
+            sage: '#7ab8a0',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 </head>
-<body>
+<body class="bg-paper text-ink dark:bg-charcoal dark:text-bone font-sans text-[15.5px] leading-[1.68] antialiased transition-colors duration-200">
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-forest focus:text-paper focus:rounded text-sm"
+  >
+    Skip to content
+  </a>
 
-    <div id="root"></div>
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-rule dark:border-charcoal-rule bg-paper/90 dark:bg-charcoal/90 backdrop-blur-md">
+    <div class="max-w-[1040px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <a href="#top" class="inline-flex items-baseline gap-2.5 whitespace-nowrap group">
+        <span class="font-serif text-[1.15rem] font-medium tracking-[-0.01em] group-hover:text-forest dark:group-hover:text-sage transition-colors">
+          Alvan Hanani
+        </span>
+        <span class="hidden sm:inline font-mono text-[0.72rem] text-ink-faint tracking-wide">
+          Software Engineer
+        </span>
+      </a>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+      <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
+        <a href="#work" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Selected Work</a>
+        <a href="#experience" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Experience</a>
+        <a href="#stack" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Stack</a>
+        <a href="#education" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Education</a>
+        <a href="#contact" class="nav-link text-sm text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone transition-colors py-1">Contact</a>
+      </nav>
 
-        const App = () => {
-            const [activeSection, setActiveSection] = useState('about');
-            
-            // Mouse move effect
-            useEffect(() => {
-                const handleMouseMove = (e) => {
-                    document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-                    document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-                };
-                window.addEventListener('mousemove', handleMouseMove);
-                return () => window.removeEventListener('mousemove', handleMouseMove);
-            }, []);
+      <div class="flex items-center gap-2.5">
+        <a
+          href="Alvan Hanani-resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1 font-mono text-[0.74rem] text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone px-2.5 py-1.5 rounded transition-colors"
+        >
+          CV <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          type="button"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark theme"
+          class="font-mono text-[0.74rem] text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone px-3 py-1.5 rounded transition-colors cursor-pointer"
+        >
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-            // Data
-            const portfolioData = {
-                name: "Alvan Hanani",
-                title: "Backend Developer",
-                summary: "I build robust, scalable, and efficient backend solutions for enterprise-level web applications.",
-                about: "With over four years in Insurtech, e-commerce, and EdTech, I specialize in architecting complex systems using both microservices (NestJS) and monolithic (Laravel) approaches. My focus is on performance optimization, seamless API integrations with services like Xendit and Midtrans, and delivering reliable technology that drives business growth.",
-                skills: [
-                    { name: "NestJS", level: "Advanced" },
-                    { name: "Laravel", level: "Advanced" },
-                    { name: "Go (Golang)", level: "Intermediate" },
-                    { name: "Node.js", level: "Advanced" },
-                    { name: "Microservices", level: "Advanced" },
-                    { name: "Vue.js", level: "Intermediate" },
-                    { name: "MySQL", level: "Advanced" },
-                    { name: "PostgreSQL", level: "Advanced" },
-                    { name: "MongoDB", level: "Intermediate" },
-                    { name: "Redis", level: "Intermediate" },
-                    { name: "Kafka", level: "Beginner" },
-                    { name: "Docker", level: "Intermediate" },
-                    { name: "Git", level: "Advanced" },
-                    { name: "Nginx", level: "Intermediate" }
-                ],
-                experiences: [
-                    {
-                        date: "2024 — 2025",
-                        title: "Backend Developer",
-                        company: "PT Rahadyan Integrasi Nusantara",
-                        description: "Led the backend architecture and implementation for AyoPramuka, the national digital platform for the Indonesian Scout Movement, serving millions of users.",
-                        tags: ["NestJS", "Laravel", "Microservices", "REST API"]
-                    },
-                    {
-                        date: "2021 — 2024",
-                        title: "Full-Stack Developer",
-                        company: "PT Salvus Inti",
-                        description: "Developed a suite of enterprise applications for the Insurtech sector, focusing on high-throughput data management and business process automation.",
-                        tags: ["Laravel", "Vue.js", "Xendit API", "Midtrans API"]
-                    }
-                ],
-                projects: [
-                     {
-                        title: "AyoPramuka Kwarnas",
-                        description: "The official digital education platform for the Indonesian Scout Movement, engineered to support over 10 million active users nationwide.",
-                        tags: ["NestJS", "Laravel", "Microservices", "High Traffic"],
-                        link: "https://play.google.com/store/apps/details?id=id.pramuka.ayosatu.app"
-                    },
-                    {
-                        title: "Spectrum Insurance Service",
-                        description: "A high-throughput insurance claim service with an API architected to process over 1,000 transactions per second.",
-                        tags: ["NestJS", "API Design", "Performance", "Insurtech"],
-                        link: null
-                    },
-                    {
-                        title: "LINTAS EBTKE - Gov Portal",
-                        description: "A public information portal for Indonesia's Directorate General of Renewable Energy, developed as a freelance project.",
-                        tags: ["Laravel", "Vue.js", "Data Visualization", "GovTech"],
-                        link: "https://ebtke.esdm.go.id/lintas/id"
-                    },
-                     {
-                        title: "Momentic",
-                        description: "A dynamic web application that generates insurance products with highly customizable fields to meet diverse client requirements.",
-                        tags: ["Laravel", "Bootstrap", "Custom Fields", "Insurtech"],
-                        link: null
-                    }
-                ]
-            };
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="pt-16 pb-14 md:pt-22 md:pb-16 border-b border-rule dark:border-charcoal-rule">
+      <div class="max-w-[1040px] mx-auto px-6">
+        <div class="reveal flex flex-wrap items-center gap-2 font-mono text-[0.78rem] text-ink-muted dark:text-[#a6a39a] mb-7">
+          <span>Bandung, Indonesia</span>
+          <span class="text-rule-strong dark:text-[#3a3f3a]" aria-hidden="true">·</span>
+          <span>5+ Years Experience</span>
+          <span class="text-rule-strong dark:text-[#3a3f3a]" aria-hidden="true">·</span>
+          <span>Banking, Insurtech &amp; Enterprise</span>
+        </div>
 
-            return (
-                <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
-                    <div className="lg:flex lg:justify-between lg:gap-4">
-                        <LeftPanel name={portfolioData.name} title={portfolioData.title} summary={portfolioData.summary} activeSection={activeSection} />
-                        <RightPanel about={portfolioData.about} skills={portfolioData.skills} experiences={portfolioData.experiences} projects={portfolioData.projects} setActiveSection={setActiveSection} />
-                    </div>
-                </div>
-            );
-        };
+        <h1 class="reveal reveal-delay-1 font-serif font-normal text-[clamp(2.15rem,4.6vw,3.45rem)] leading-[1.13] tracking-[-0.022em] max-w-[24ch] mb-6">
+          Fullstack &amp; backend engineer building resilient systems for
+          <em class="italic text-forest dark:text-sage">high-volume data</em> and
+          <em class="italic text-forest dark:text-sage">national-scale platforms</em>.
+        </h1>
 
-        const LeftPanel = ({ name, title, summary, activeSection }) => {
-            const navItems = [
-                { id: 'about', label: 'About' },
-                { id: 'skills', label: 'Skills' },
-                { id: 'experience', label: 'Experience' },
-                { id: 'projects', label: 'Projects' }
-            ];
+        <p class="reveal reveal-delay-2 text-[1.04rem] leading-[1.72] text-ink-muted dark:text-[#a6a39a] max-w-[64ch] mb-9">
+          I'm Alvan Hanani. Over the past five years, I've modernized legacy banking and insurance
+          cores, migrated monoliths serving 12M+ users to microservices, and engineered custom data
+          pipelines in Rust, Java Spring Boot, Node.js, Laravel, and Python.
+        </p>
 
-            return (
-                <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
-                    <div>
-                        <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">{name}</h1>
-                        <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">{title}</h2>
-                        <p className="mt-4 max-w-xs leading-normal">{summary}</p>
-                        <nav className="nav hidden lg:block" aria-label="In-page navigation">
-                            <ul className="mt-16 w-max">
-                                {navItems.map(item => (
-                                    <li key={item.id}>
-                                        <a className="group flex items-center py-3" href={`#${item.id}`}>
-                                            <span className={`nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 ${activeSection === item.id ? 'w-16 bg-slate-200' : ''}`}></span>
-                                            <span className={`nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200 ${activeSection === item.id ? 'text-slate-200' : ''}`}>{item.label}</span>
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </nav>
-                    </div>
-                     <ul className="ml-1 mt-8 flex items-center" aria-label="Social media">
-                        <li className="mr-5 text-xs shrink-0"><a className="block hover:text-slate-200" href="https://github.com/alvanhan" target="_blank" rel="noreferrer noopener"><span className="sr-only">GitHub</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a></li>
-                        <li className="mr-5 text-xs shrink-0"><a className="block hover:text-slate-200" href="https://www.linkedin.com/in/alvan-hanani/" target="_blank" rel="noreferrer noopener"><span className="sr-only">LinkedIn</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.25 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"></path></svg></a></li>
-                        <li className="mr-5 text-xs shrink-0"><a className="block hover:text-slate-200" href="mailto:vanhanid@gmail.com"><span className="sr-only">Email</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z"></path><path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z"></path></svg></a></li>
-                        <li className="mr-5 text-xs shrink-0"><a className="block hover:text-slate-200" href="tel:+6285155151576"><span className="sr-only">Phone</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path fillRule="evenodd" d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 006.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 011.767-1.052l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5h-1.528a1.5 1.5 0 01-1.491-.961l-.528-1.585a1.5 1.5 0 00-1.451-1.055l-1.059.084a1.5 1.5 0 01-1.422-.994l-.53-1.589a1.5 1.5 0 00-1.45-1.056l-1.058.084a1.5 1.5 0 01-1.423-.994l-.529-1.589a1.5 1.5 0 00-1.45-1.055l-1.06.084a1.5 1.5 0 01-1.422-.994l-.529-1.585A1.5 1.5 0 012.028 3.5H2z" clipRule="evenodd"></path></svg></a></li>
-                    </ul>
-                </header>
-            );
-        };
+        <div class="reveal reveal-delay-3 flex flex-wrap items-center gap-3 mb-14">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded bg-forest text-paper dark:bg-sage dark:text-[#101412] hover:opacity-90 transition-opacity"
+          >
+            Get in touch
+          </a>
+          <a
+            href="https://github.com/alvanhan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
+          >
+            GitHub <span class="opacity-65 text-xs" aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/alvan-hanani"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
+          >
+            LinkedIn <span class="opacity-65 text-xs" aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="Alvan Hanani-resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
+          >
+            Download Resume <span class="opacity-65 text-xs" aria-hidden="true">↓</span>
+          </a>
+        </div>
 
-        const RightPanel = ({ about, skills, experiences, projects, setActiveSection }) => {
-            const aboutRef = useRef(null);
-            const skillsRef = useRef(null);
-            const experienceRef = useRef(null);
-            const projectsRef = useRef(null);
+        <dl class="reveal reveal-delay-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 border-t border-rule dark:border-charcoal-rule" aria-label="Key career metrics">
+          <div>
+            <dt class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-faint mb-1.5">Platform Scale</dt>
+            <dd class="font-serif text-[1.85rem] font-medium leading-[1.1] tabular-nums">
+              12M+
+              <span class="block mt-1.5 font-sans text-[0.82rem] font-normal leading-snug text-ink-muted dark:text-[#a6a39a]">
+                users across 34+ provinces
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-faint mb-1.5">Bulk Reporting</dt>
+            <dd class="font-serif text-[1.85rem] font-medium leading-[1.1] tabular-nums">
+              4M+
+              <span class="block mt-1.5 font-sans text-[0.82rem] font-normal leading-snug text-ink-muted dark:text-[#a6a39a]">
+                records exported 80% faster
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-faint mb-1.5">Rust Ingestion</dt>
+            <dd class="font-serif text-[1.85rem] font-medium leading-[1.1] tabular-nums">
+              500K+
+              <span class="block mt-1.5 font-sans text-[0.82rem] font-normal leading-snug text-ink-muted dark:text-[#a6a39a]">
+                rows/run via Pipecore engine
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink-faint mb-1.5">Production Uptime</dt>
+            <dd class="font-serif text-[1.85rem] font-medium leading-[1.1] tabular-nums">
+              55K+
+              <span class="block mt-1.5 font-sans text-[0.82rem] font-normal leading-snug text-ink-muted dark:text-[#a6a39a]">
+                active users/feature, zero downtime
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-            useEffect(() => {
-                const observer = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                setActiveSection(entry.target.id);
-                            }
-                        });
-                    },
-                    { rootMargin: '-30% 0px -70% 0px' } 
-                );
-                
-                const sections = [aboutRef, skillsRef, experienceRef, projectsRef];
-                sections.forEach(ref => {
-                    if (ref.current) observer.observe(ref.current);
-                });
+    <!-- 01. Selected Systems -->
+    <section id="work" class="py-16 md:py-20 border-b border-rule dark:border-charcoal-rule scroll-mt-16">
+      <div class="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-8 md:gap-12 items-start">
+        <div class="md:sticky md:top-24">
+          <p class="font-mono text-xs text-forest dark:text-sage mb-1.5">01</p>
+          <h2 class="font-serif text-[1.65rem] font-medium tracking-[-0.015em] leading-tight mb-3">
+            Selected Systems
+          </h2>
+          <p class="text-sm leading-relaxed text-ink-muted dark:text-[#a6a39a]">
+            Production systems and architectural migrations delivered across banking, national
+            platforms, capital markets, and insurtech.
+          </p>
+        </div>
 
-                return () => sections.forEach(ref => {
-                    if (ref.current) observer.unobserve(ref.current);
-                });
+        <div class="divide-y divide-rule dark:divide-charcoal-rule">
+          <!-- Case 1 -->
+          <article class="reveal pb-8 first:pt-0">
+            <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+              <div>
+                <p class="font-mono text-xs text-ink-faint mb-1">PT Bank Mega Syariah · Banking</p>
+                <h3 class="font-serif text-[1.32rem] font-medium leading-snug tracking-[-0.01em]">
+                  Pipecore — High-Performance Rust Data Engine
+                </h3>
+              </div>
+              <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded tabular-nums">
+                500K+ rows
+              </span>
+            </header>
+            <p class="text-ink-muted dark:text-[#a6a39a] mb-4">
+              Architected and built a custom Rust engine for bulk Excel import and export featuring
+              flexible JSON-based schema validation and direct database ingestion. Bypassed legacy
+              PHP memory and execution bottlenecks to process 500,000+ records rapidly where
+              previous workflows struggled past 50,000 rows.
+            </p>
+            <figure class="project-media mb-4" data-asset="assets/images/pipecore.webp">
+              <div class="media-placeholder">
+                <span class="font-mono text-[0.72rem] uppercase tracking-wider text-ink-faint">Project Visual · Pipecore</span>
+                <span class="font-mono text-[0.72rem] text-ink-faint/80">assets/images/pipecore.webp</span>
+              </div>
+            </figure>
+            <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+              <li class="tag-pill">Rust</li>
+              <li class="tag-pill">JSON Schema</li>
+              <li class="tag-pill">Direct DB Ingestion</li>
+              <li class="tag-pill">Bulk Excel I/O</li>
+            </ul>
+          </article>
 
-            }, []);
+          <!-- Case 2 -->
+          <article class="reveal py-8">
+            <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+              <div>
+                <p class="font-mono text-xs text-ink-faint mb-1">PT Rahadhyan Integrasi Nusantara · National Platform</p>
+                <h3 class="font-serif text-[1.32rem] font-medium leading-snug tracking-[-0.01em]">
+                  AyoPramuka Microservices Migration
+                </h3>
+              </div>
+              <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded tabular-nums">
+                12M+ users
+              </span>
+            </header>
+            <p class="text-ink-muted dark:text-[#a6a39a] mb-4">
+              Spearheaded the migration of an official national platform serving 12M+ users across
+              34+ provinces from a legacy Laravel monolith to distributed NestJS microservices.
+              Eliminated severe outages during 10,000+ concurrent user spikes, supported 5,000 to
+              55,000+ active users per feature with zero downtime, and implemented distributed
+              observability using Datadog and Grafana within Jenkins CI/CD.
+            </p>
+            <figure class="project-media mb-4" data-asset="assets/images/ayopramuka.webp">
+              <div class="media-placeholder">
+                <span class="font-mono text-[0.72rem] uppercase tracking-wider text-ink-faint">Project Visual · AyoPramuka</span>
+                <span class="font-mono text-[0.72rem] text-ink-faint/80">assets/images/ayopramuka.webp</span>
+              </div>
+            </figure>
+            <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+              <li class="tag-pill">NestJS</li>
+              <li class="tag-pill">Microservices</li>
+              <li class="tag-pill">Datadog</li>
+              <li class="tag-pill">Grafana</li>
+              <li class="tag-pill">Jenkins CI/CD</li>
+            </ul>
+          </article>
 
-            return (
-                <main className="pt-24 lg:w-1/2 lg:py-24">
-                    <section id="about" ref={aboutRef} className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="About me">
-                        <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-                            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">About</h2>
-                        </div>
-                        <div><p className="mb-4">{about}</p></div>
-                    </section>
+          <!-- Case 3 -->
+          <article class="reveal py-8">
+            <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+              <div>
+                <p class="font-mono text-xs text-ink-faint mb-1">PT Bank Mega Syariah · Banking Operations</p>
+                <h3 class="font-serif text-[1.32rem] font-medium leading-snug tracking-[-0.01em]">
+                  4M+ Record Streaming Exports &amp; Pentaho ETL Portal
+                </h3>
+              </div>
+              <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded tabular-nums">
+                −80% export time
+              </span>
+            </header>
+            <p class="text-ink-muted dark:text-[#a6a39a] mb-4">
+              Reengineered bulk Excel reporting using PHP streaming, SQL cursors, ExcelJS, and
+              automated ZIP archiving to handle 4M+ records in 200K–500K batches—removing the 500K
+              row ceiling and cutting export time from 10 minutes to 1–2 minutes. In parallel,
+              engineered a real-time ETL job monitoring portal integrated with production Pentaho
+              servers via Carte APIs for node-level status visibility, log retrieval, and direct
+              job reruns.
+            </p>
+            <figure class="project-media mb-4" data-asset="assets/images/etl-portal.webp">
+              <div class="media-placeholder">
+                <span class="font-mono text-[0.72rem] uppercase tracking-wider text-ink-faint">Project Visual · ETL Monitoring Portal</span>
+                <span class="font-mono text-[0.72rem] text-ink-faint/80">assets/images/etl-portal.webp</span>
+              </div>
+            </figure>
+            <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+              <li class="tag-pill">PHP Streaming</li>
+              <li class="tag-pill">SQL Cursors</li>
+              <li class="tag-pill">ExcelJS</li>
+              <li class="tag-pill">Pentaho Carte API</li>
+              <li class="tag-pill">Java Spring Boot</li>
+              <li class="tag-pill">Angular</li>
+            </ul>
+          </article>
 
-                    <section id="skills" ref={skillsRef} className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Skills">
-                         <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-                            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">Skills</h2>
-                        </div>
-                        <div>
-                            <ul className="flex flex-wrap">
-                                {skills.map((skill, i) => (
-                                    <li key={i} className="mr-1.5 mt-2">
-                                        <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300 ">
-                                            {skill.name}
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </section>
-                    
-                    <section id="experience" ref={experienceRef} className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Work experience">
-                         <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-                            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">Experience</h2>
-                        </div>
-                        <div>
-                            <ol className="group/list">
-                                {experiences.map((exp, i) => (
-                                    <li key={i} className="mb-12">
-                                        <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-                                            <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"></div>
-                                            <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2">{exp.date}</header>
-                                            <div className="z-10 sm:col-span-6">
-                                                <h3 className="font-medium leading-snug text-slate-200">
-                                                    <div><span className="inline-block font-bold">{exp.title} · {exp.company}</span></div>
-                                                </h3>
-                                                <p className="mt-2 text-sm leading-normal">{exp.description}</p>
-                                                <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
-                                                    {exp.tags.map(tag => <li key={tag} className="mr-1.5 mt-2"><div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">{tag}</div></li>)}
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </section>
+          <!-- Case 4 -->
+          <article class="reveal py-8">
+            <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+              <div>
+                <p class="font-mono text-xs text-ink-faint mb-1">PT Vodjo Teknologi Indonesia · Multi-Client</p>
+                <h3 class="font-serif text-[1.32rem] font-medium leading-snug tracking-[-0.01em]">
+                  Mirae Sekuritas CMS, Sam Rumah &amp; Beach Padel Club
+                </h3>
+              </div>
+              <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded">
+                Cross-border APIs
+              </span>
+            </header>
+            <p class="text-ink-muted dark:text-[#a6a39a] mb-4">
+              Built a maintainable Node.js and Strapi CMS &amp; REST API for Mirae Sekuritas
+              (custom content builder, whistleblowing reporting, ticketing, event scheduling, and
+              data reporting). Delivered Python/FastAPI + MongoDB mobile APIs for Sam Rumah in
+              collaboration with Malaysian developers, and Express.js + Redis real-time booking APIs
+              for Beach Padel Club with Xendit and DOKU Wallet payment workflows.
+            </p>
+            <figure class="project-media mb-4" data-asset="assets/images/mirae-vodjo.webp">
+              <div class="media-placeholder">
+                <span class="font-mono text-[0.72rem] uppercase tracking-wider text-ink-faint">Project Visual · Mirae / Sam Rumah / Beach Padel</span>
+                <span class="font-mono text-[0.72rem] text-ink-faint/80">assets/images/mirae-vodjo.webp</span>
+              </div>
+            </figure>
+            <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+              <li class="tag-pill">Node.js</li>
+              <li class="tag-pill">Strapi</li>
+              <li class="tag-pill">Python FastAPI</li>
+              <li class="tag-pill">Express.js</li>
+              <li class="tag-pill">Redis</li>
+              <li class="tag-pill">MongoDB</li>
+              <li class="tag-pill">Xendit &amp; DOKU</li>
+            </ul>
+          </article>
 
-                     <section id="projects" ref={projectsRef} className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Selected projects">
-                        <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-                            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">Projects</h2>
-                        </div>
-                        <div>
-                            <ul className="group/list">
-                                {projects.map((proj, i) => (
-                                    <li key={i} className="mb-12">
-                                         <div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-                                            <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"></div>
-                                            <div className="z-10 sm:order-2 sm:col-span-6">
-                                                <h3 className="font-medium leading-snug text-slate-200">
-                                                    <a className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 group/link text-base" href={proj.link || '#'} target={proj.link ? "_blank" : "_self"} rel="noreferrer noopener" aria-label={`${proj.title} (opens in a new tab)`}>
-                                                        <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
-                                                        <span>{proj.title} {proj.link && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none ml-1 translate-y-px" aria-hidden="true"><path fillRule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clipRule="evenodd"></path></svg>}</span>
-                                                    </a>
-                                                </h3>
-                                                <p className="mt-2 text-sm leading-normal">{proj.description}</p>
-                                                <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
-                                                    {proj.tags.map(tag => <li key={tag} className="mr-1.5 mt-2"><div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">{tag}</div></li>)}
-                                                </ul>
-                                            </div>
-                                            {/* Image placeholder can go here */}
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </section>
-                </main>
-            );
-        };
-        
-        ReactDOM.render(<App />, document.getElementById('root'));
+          <!-- Case 5 -->
+          <article class="reveal pt-8">
+            <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+              <div>
+                <p class="font-mono text-xs text-ink-faint mb-1">PT Salvus Inti · Insurtech</p>
+                <h3 class="font-serif text-[1.32rem] font-medium leading-snug tracking-[-0.01em]">
+                  Elasticsearch Contract Portal &amp; DDD Architecture
+                </h3>
+              </div>
+              <span class="self-start shrink-0 font-mono text-xs font-medium text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded">
+                Millions of records
+              </span>
+            </header>
+            <p class="text-ink-muted dark:text-[#a6a39a] mb-4">
+              Engineered a high-speed data search portal and scheduled sync pipeline with Laravel
+              and Elasticsearch to resolve reporting bottlenecks across heavily joined tables and
+              BigQuery. Led the architectural transition from standard MVC to Domain-Driven Design
+              (DDD), created a reusable project boilerplate, and architected a NestJS + Redis
+              intermediary API layer connecting external client portals to core processing systems.
+            </p>
+            <figure class="project-media mb-4" data-asset="assets/images/salvus-search.webp">
+              <div class="media-placeholder">
+                <span class="font-mono text-[0.72rem] uppercase tracking-wider text-ink-faint">Project Visual · Contract Search Portal</span>
+                <span class="font-mono text-[0.72rem] text-ink-faint/80">assets/images/salvus-search.webp</span>
+              </div>
+            </figure>
+            <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+              <li class="tag-pill">Laravel</li>
+              <li class="tag-pill">Elasticsearch</li>
+              <li class="tag-pill">BigQuery</li>
+              <li class="tag-pill">NestJS</li>
+              <li class="tag-pill">Redis</li>
+              <li class="tag-pill">Domain-Driven Design</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    </script>
+    <!-- 02. Experience -->
+    <section id="experience" class="py-16 md:py-20 border-b border-rule dark:border-charcoal-rule scroll-mt-16">
+      <div class="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-8 md:gap-12 items-start">
+        <div class="md:sticky md:top-24">
+          <p class="font-mono text-xs text-forest dark:text-sage mb-1.5">02</p>
+          <h2 class="font-serif text-[1.65rem] font-medium tracking-[-0.015em] leading-tight mb-3">
+            Experience
+          </h2>
+          <p class="text-sm leading-relaxed text-ink-muted dark:text-[#a6a39a]">
+            Career progression across commercial banking, digital agencies, national platforms, and
+            licensed insurance brokerage.
+          </p>
+        </div>
 
+        <ol class="divide-y divide-rule dark:divide-charcoal-rule">
+          <li class="reveal pb-8 first:pt-0">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-3.5">
+              <div>
+                <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Fullstack Developer</h3>
+                <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Bank Mega Syariah · Jakarta, Indonesia</p>
+              </div>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">May 2026 — Present</time>
+            </div>
+            <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
+              <li>
+                Architected and built <strong class="font-medium text-ink dark:text-bone">Pipecore</strong>, a custom Rust engine for bulk Excel import/export with JSON schema validation and direct database ingestion processing 500,000+ records.
+              </li>
+              <li>
+                Engineered a real-time ETL job monitoring portal integrated with production Pentaho servers via Carte APIs with node-by-node status visibility, log retrieval, and direct rerun controls.
+              </li>
+              <li>
+                Reengineered bulk Excel exports using PHP streaming, SQL cursors, ExcelJS, and automated ZIP archiving to handle 4M+ records and cut export duration by 80% (10 min → 1–2 min).
+              </li>
+              <li>
+                Revamped the legacy PHP Hajj management system into decoupled Java Spring Boot backend and Angular frontend services, built the OPGD monitoring dashboard frontend, and modernized internal HR eLearning systems.
+              </li>
+            </ul>
+          </li>
+
+          <li class="reveal py-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-3.5">
+              <div>
+                <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Backend Developer</h3>
+                <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Vodjo Teknologi Indonesia · Remote, Bandung</p>
+              </div>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Nov 2025 — Sep 2026</time>
+            </div>
+            <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
+              <li>
+                Built a scalable CMS and RESTful API backend for <strong class="font-medium text-ink dark:text-bone">Mirae Sekuritas</strong> using Node.js and Strapi covering content building, whistleblowing, ticketing, event scheduling, and reporting.
+              </li>
+              <li>
+                Integrated payment gateway workflows starting with Xendit and transitioned swiftly to DOKU Wallet to resolve approval constraints without transaction disruption.
+              </li>
+              <li>
+                Developed Python, FastAPI, and MongoDB mobile APIs for <strong class="font-medium text-ink dark:text-bone">Sam Rumah</strong> (Malaysia) in cross-border collaboration with Malaysian engineers.
+              </li>
+              <li>
+                Engineered Express.js and Redis RESTful APIs powering web CMS and mobile apps for <strong class="font-medium text-ink dark:text-bone">Beach Padel Club</strong> with real-time scheduling, rescheduling, and add-on bookings.
+              </li>
+            </ul>
+          </li>
+
+          <li class="reveal py-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-3.5">
+              <div>
+                <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Backend Developer</h3>
+                <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Rahadhyan Integrasi Nusantara · Bandung, Indonesia</p>
+              </div>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Aug 2024 — Sep 2025</time>
+            </div>
+            <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
+              <li>
+                Spearheaded the migration of <strong class="font-medium text-ink dark:text-bone">AyoPramuka</strong> (12M+ users across 34+ provinces) from a Laravel monolith to distributed NestJS microservices, eliminating outages during 10,000+ concurrent user spikes.
+              </li>
+              <li>
+                Engineered and integrated 3 core high-traffic NestJS microservices supporting 5,000 to 55,000+ active users per feature with zero downtime.
+              </li>
+              <li>
+                Implemented entity and interaction activity logging with Datadog and Grafana inside a Jenkins CI/CD pipeline for real-time distributed observability.
+              </li>
+            </ul>
+          </li>
+
+          <li class="reveal pt-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-3.5">
+              <div>
+                <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Full-Stack Developer</h3>
+                <p class="text-sm text-ink-muted dark:text-[#a6a39a]">PT Salvus Inti · Jakarta, Indonesia</p>
+              </div>
+              <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Jul 2021 — Jul 2024</time>
+            </div>
+            <ul class="list-disc pl-5 space-y-2 text-ink-muted dark:text-[#a6a39a]">
+              <li>
+                Developed and maintained core Laravel applications and Admin CMS for financial journaling and customer contract creation.
+              </li>
+              <li>
+                Engineered a Laravel and Elasticsearch search portal and sync pipeline over heavily joined tables and BigQuery to query millions of contracts in seconds.
+              </li>
+              <li>
+                Led the migration from standard MVC to Domain-Driven Design (DDD) with a reusable boilerplate, and architected a NestJS + Redis intermediary service with database-backed queues.
+              </li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03. Technical Stack -->
+    <section id="stack" class="py-16 md:py-20 border-b border-rule dark:border-charcoal-rule scroll-mt-16">
+      <div class="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-8 md:gap-12 items-start">
+        <div class="md:sticky md:top-24">
+          <p class="font-mono text-xs text-forest dark:text-sage mb-1.5">03</p>
+          <h2 class="font-serif text-[1.65rem] font-medium tracking-[-0.015em] leading-tight mb-3">
+            Technical Stack
+          </h2>
+          <p class="text-sm leading-relaxed text-ink-muted dark:text-[#a6a39a]">
+            Tools, runtimes, data systems, and architectural practices used in production.
+          </p>
+        </div>
+
+        <dl class="reveal divide-y divide-rule dark:divide-charcoal-rule">
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 pb-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">Languages</dt>
+            <dd>Java, PHP, TypeScript, JavaScript, Python, Go, Rust</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">Backend &amp; APIs</dt>
+            <dd>Java Spring Boot, Laravel, NestJS, Express.js, FastAPI, Strapi, RESTful APIs</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">Frontend</dt>
+            <dd>Angular, React, Vue.js, HTML5, CSS3</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">Data &amp; Search</dt>
+            <dd>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, BigQuery</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">ETL &amp; Messaging</dt>
+            <dd>Pentaho Data Integration (PDI / Carte API), Talend, Apache Kafka, RabbitMQ</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">Architecture</dt>
+            <dd>Microservices, Domain-Driven Design (DDD), Distributed Systems, Legacy Modernization</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 py-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">DevOps &amp; Observability</dt>
+            <dd>Docker, Jenkins CI/CD, Datadog, Grafana, Nginx, Apache, Git</dd>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[190px_minmax(0,1fr)] gap-1.5 sm:gap-5 pt-4">
+            <dt class="font-mono text-xs text-ink-faint pt-0.5">Integrations &amp; Domain</dt>
+            <dd>Xendit, Midtrans, DOKU Wallet, Core Banking Reporting, Enterprise HR &amp; E-Learning, FSD / ERD / PRD</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 04. Education -->
+    <section id="education" class="py-16 md:py-20 border-b border-rule dark:border-charcoal-rule scroll-mt-16">
+      <div class="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-8 md:gap-12 items-start">
+        <div class="md:sticky md:top-24">
+          <p class="font-mono text-xs text-forest dark:text-sage mb-1.5">04</p>
+          <h2 class="font-serif text-[1.65rem] font-medium tracking-[-0.015em] leading-tight">
+            Education
+          </h2>
+        </div>
+
+        <article class="reveal">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-3">
+            <div>
+              <h3 class="font-serif text-[1.28rem] font-medium leading-snug">Bachelor of Computer Science</h3>
+              <p class="text-sm text-ink-muted dark:text-[#a6a39a]">
+                University of Informatics and Business Indonesia · Bandung, Indonesia
+              </p>
+            </div>
+            <time class="font-mono text-xs text-ink-faint tabular-nums whitespace-nowrap">Oct 2022 — Feb 2026</time>
+          </div>
+          <p class="inline-block font-mono text-xs text-forest dark:text-sage bg-forest-soft dark:bg-[#1d2d27] px-2.5 py-1 rounded mb-3.5">
+            GPA 3.75 / 4.00
+          </p>
+          <p class="text-ink-muted dark:text-[#a6a39a]">
+            Focused on Machine Learning and Deep Learning within Natural Language Processing (NLP),
+            specifically <strong class="font-medium text-ink dark:text-bone">Aspect-Based Sentiment Analysis (ABSA)</strong>—exploring
+            fine-grained aspect-level opinion extraction, text preprocessing pipelines, and NLP
+            model evaluation for local language processing.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. Contact -->
+    <section id="contact" class="py-16 md:py-20 scroll-mt-16">
+      <div class="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-8 md:gap-12 items-start">
+        <div class="md:sticky md:top-24">
+          <p class="font-mono text-xs text-forest dark:text-sage mb-1.5">05</p>
+          <h2 class="font-serif text-[1.65rem] font-medium tracking-[-0.015em] leading-tight">
+            Contact
+          </h2>
+        </div>
+
+        <div class="reveal">
+          <p class="font-serif text-[1.38rem] leading-[1.45] max-w-[44ch] mb-8">
+            Open to discussions around backend architecture, fullstack engineering, legacy
+            modernization, and technical collaborations.
+          </p>
+
+          <div class="border-t border-rule dark:border-charcoal-rule divide-y divide-rule dark:divide-charcoal-rule">
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_minmax(0,1fr)] items-center gap-1.5 sm:gap-4 py-3.5">
+              <span class="font-mono text-xs text-ink-faint">Email</span>
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href="mailto:vanhanid@gmail.com"
+                  class="font-medium hover:text-forest dark:hover:text-sage transition-colors"
+                >
+                  vanhanid@gmail.com
+                </a>
+                <button
+                  type="button"
+                  id="copyEmailBtn"
+                  data-copy="vanhanid@gmail.com"
+                  class="font-mono text-[0.72rem] text-ink-muted dark:text-[#a6a39a] bg-surface dark:bg-charcoal-surface border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:text-ink dark:hover:text-bone px-2.5 py-1 rounded transition-colors cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_minmax(0,1fr)] items-center gap-1.5 sm:gap-4 py-3.5">
+              <span class="font-mono text-xs text-ink-faint">GitHub</span>
+              <a
+                href="https://github.com/alvanhan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium hover:text-forest dark:hover:text-sage transition-colors"
+              >
+                github.com/alvanhan <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_minmax(0,1fr)] items-center gap-1.5 sm:gap-4 py-3.5">
+              <span class="font-mono text-xs text-ink-faint">LinkedIn</span>
+              <a
+                href="https://www.linkedin.com/in/alvan-hanani"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium hover:text-forest dark:hover:text-sage transition-colors"
+              >
+                linkedin.com/in/alvan-hanani <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_minmax(0,1fr)] items-center gap-1.5 sm:gap-4 py-3.5">
+              <span class="font-mono text-xs text-ink-faint">Phone / WA</span>
+              <a
+                href="tel:+6285155151576"
+                class="font-medium hover:text-forest dark:hover:text-sage transition-colors"
+              >
+                +62 851-5515-1576
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_minmax(0,1fr)] items-center gap-1.5 sm:gap-4 py-3.5">
+              <span class="font-mono text-xs text-ink-faint">Location</span>
+              <span class="text-ink-muted dark:text-[#a6a39a]">Bandung, West Java, Indonesia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-rule dark:border-charcoal-rule py-7">
+    <div class="max-w-[1040px] mx-auto px-6 flex items-center justify-between font-mono text-xs text-ink-faint">
+      <p>© <span id="year">2026</span> Alvan Hanani.</p>
+      <a href="#top" class="hover:text-ink dark:hover:text-bone transition-colors">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
-
