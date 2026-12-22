@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Alvan Hanani — Classic Modern Editorial Styles & Subtle CSS Animations
+   Alvan Hanani — Classic Modern Editorial Styles, Carousel & Lightbox
    Works alongside Tailwind CDN with zero build step
    ========================================================================== */
 
@@ -7,7 +7,10 @@
   --rule: #dfdbd0;
   --rule-strong: #c8c3b5;
   --surface: #fcfbf8;
+  --surface-alt: #efece4;
+  --text: #181816;
   --text-muted: #57564f;
+  --text-faint: #7b7970;
   --accent: #1d4d3e;
 }
 
@@ -15,7 +18,10 @@
   --rule: #282b28;
   --rule-strong: #3a3f3a;
   --surface: #181a18;
+  --surface-alt: #1f221f;
+  --text: #edeae2;
   --text-muted: #a6a39a;
+  --text-faint: #7c7a72;
   --accent: #7ab8a0;
 }
 
@@ -61,40 +67,322 @@
   border-color: var(--rule-strong);
 }
 
-/* Project image frame (auto-displays real asset when added to assets/images/) */
-.project-media {
-  margin: 0;
+/* Project Carousel
+   -------------------------------------------------------------------------- */
+.carousel {
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: 6px;
+  background-color: var(--surface);
   overflow: hidden;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.carousel:hover {
+  border-color: var(--rule-strong);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.28);
+}
+
+.carousel-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-alt);
+  aspect-ratio: 16 / 8.4;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+}
+
+.carousel-slide:hover img {
+  transform: scale(1.045);
+}
+
+/* Subtle hover zoom pill */
+.zoom-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: #f7f5f0;
+  background-color: rgba(18, 19, 18, 0.76);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 0.28rem 0.6rem;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.carousel-stage:hover .zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Carousel prev/next buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(18, 19, 18, 0.68);
+  color: #f7f5f0;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.carousel-btn:hover {
+  opacity: 1;
+  background-color: rgba(18, 19, 18, 0.9);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-prev {
+  left: 0.75rem;
+}
+
+.carousel-next {
+  right: 0.75rem;
+}
+
+.carousel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--rule);
   background-color: var(--surface);
 }
 
-.project-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+.carousel-caption {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.71rem;
+  color: var(--text-faint);
 }
 
-.project-media:hover img {
-  transform: scale(1.015);
+.carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.media-placeholder {
+.carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  background-color: var(--rule-strong);
+  cursor: pointer;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.carousel-dot.is-active {
+  width: 20px;
+  background-color: var(--accent);
+}
+
+.carousel-counter {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pop-up Lightbox Modal
+   -------------------------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
-  min-height: 120px;
   padding: 1.25rem;
-  border: 1px dashed var(--rule-strong);
-  margin: 0.5rem;
-  border-radius: 3px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 13, 12, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lightbox-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transform: scale(0.96);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.is-open .lightbox-dialog {
+  transform: scale(1);
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #edeae2;
+}
+
+.lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.lightbox-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.lightbox-counter {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: #a6a39a;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox-close {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: #edeae2;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.lightbox-media-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0d0e0d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  overflow: hidden;
+  min-height: 240px;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(18, 19, 18, 0.76);
+  color: #f7f5f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.lightbox-nav:hover {
+  background-color: rgba(18, 19, 18, 0.95);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-prev {
+  left: 0.85rem;
+}
+
+.lightbox-next {
+  right: 0.85rem;
+}
+
+.lightbox-caption {
+  margin: 0;
   text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #a6a39a;
 }
 
 /* Subtle editorial reveal-on-scroll CSS animation */
@@ -123,15 +411,33 @@
   transition-delay: 180ms;
 }
 
+@media (max-width: 640px) {
+  .carousel-stage {
+    aspect-ratio: 16 / 9.5;
+  }
+
+  .carousel-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .zoom-hint {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .carousel-track,
+  .carousel-slide img,
+  .nav-link::after,
+  .lightbox,
+  .lightbox-dialog {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-  .project-media img,
-  .nav-link::after {
     transition: none;
   }
 }
@@ -141,7 +447,10 @@
   header,
   footer,
   #copyEmailBtn,
-  .project-media {
+  .carousel-btn,
+  .carousel-dots,
+  .zoom-hint,
+  .lightbox {
     display: none !important;
   }
 
