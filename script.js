@@ -15,11 +15,13 @@
     toggleBtn.addEventListener('click', function () {
       const isDark = root.getAttribute('data-theme') === 'dark';
       if (isDark) {
+        root.classList.remove('dark');
         root.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
+        localStorage.setItem('site-theme', 'light');
       } else {
+        root.classList.add('dark');
         root.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
+        localStorage.setItem('site-theme', 'dark');
       }
       syncThemeButton();
     });
