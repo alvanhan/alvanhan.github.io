@@ -554,6 +554,163 @@
   color: #a6a39a;
 }
 
+/* Request Resume Modal
+   -------------------------------------------------------------------------- */
+.resume-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.resume-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.resume-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 13, 12, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.resume-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 54px -24px rgba(0, 0, 0, 0.45);
+  transform: translateY(8px) scale(0.98);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resume-modal.is-open .resume-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.resume-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.resume-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.resume-close:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.resume-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.resume-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.resume-field label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.resume-field input,
+.resume-field textarea {
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.resume-field input:focus,
+.resume-field textarea:focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+}
+
+.resume-submit {
+  margin-top: 0.35rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #f7f5f0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+[data-theme='dark'] .resume-submit {
+  color: #101412;
+}
+
+.resume-submit:hover {
+  opacity: 0.92;
+}
+
+.resume-alt {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.resume-alt a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resume-alt a:hover {
+  color: var(--accent);
+}
+
 /* Subtle editorial reveal-on-scroll CSS animation */
 .reveal {
   opacity: 0;

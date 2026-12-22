@@ -99,14 +99,13 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a
-          href="Alvan Hanani-resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1 font-mono text-[0.74rem] text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone px-2.5 py-1.5 rounded transition-colors"
+        <button
+          type="button"
+          data-open-resume
+          class="hidden sm:inline-flex items-center gap-1 font-mono text-[0.74rem] text-ink-muted dark:text-[#a6a39a] hover:text-ink dark:hover:text-bone border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone px-2.5 py-1.5 rounded transition-colors cursor-pointer"
         >
           CV <span aria-hidden="true">↗</span>
-        </a>
+        </button>
         <button
           type="button"
           id="themeToggle"
@@ -149,14 +148,13 @@
               >
                 Selected Work
               </a>
-              <a
-                href="Alvan Hanani-resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors"
+              <button
+                type="button"
+                data-open-resume
+                class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 rounded border border-rule-strong dark:border-[#3a3f3a] hover:border-ink dark:hover:border-bone hover:bg-paper-subtle dark:hover:bg-[#1b1d1b] transition-colors cursor-pointer"
               >
-                Resume <span class="opacity-65 text-xs" aria-hidden="true">↓</span>
-              </a>
+                Request Resume <span class="opacity-65 text-xs" aria-hidden="true">↗</span>
+              </button>
               <a
                 href="https://github.com/alvanhan"
                 target="_blank"
@@ -1011,6 +1009,98 @@
       </div>
 
       <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Request Resume via WhatsApp Modal -->
+  <div
+    id="resumeModal"
+    class="resume-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="resumeModalTitle"
+  >
+    <div class="resume-backdrop" data-resume-close></div>
+    <div class="resume-dialog">
+      <div class="resume-header">
+        <div>
+          <p class="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-forest dark:text-sage mb-1">
+            Resume &amp; CV
+          </p>
+          <h2 id="resumeModalTitle" class="font-serif text-[1.45rem] font-medium leading-tight">
+            Request my latest CV
+          </h2>
+        </div>
+        <button
+          type="button"
+          id="resumeClose"
+          class="resume-close"
+          aria-label="Close resume request modal"
+          data-resume-close
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-sm text-ink-muted dark:text-[#a6a39a] mb-5">
+        Introduce yourself briefly and I will send my latest CV directly via WhatsApp.
+      </p>
+
+      <form id="resumeForm" class="resume-form">
+        <div class="resume-field">
+          <label for="recruiterName">Your name <span class="text-forest dark:text-sage">*</span></label>
+          <input
+            type="text"
+            id="recruiterName"
+            name="name"
+            required
+            autocomplete="name"
+            placeholder="e.g. Sarah Wijaya"
+          />
+        </div>
+
+        <div class="resume-field">
+          <label for="recruiterCompany">Company / role <span class="font-normal opacity-65">(optional)</span></label>
+          <input
+            type="text"
+            id="recruiterCompany"
+            name="company"
+            autocomplete="organization"
+            placeholder="e.g. Tech Recruiter at Acme"
+          />
+        </div>
+
+        <div class="resume-field">
+          <label for="recruiterEmail">Email <span class="font-normal opacity-65">(optional, if you'd like the PDF emailed)</span></label>
+          <input
+            type="email"
+            id="recruiterEmail"
+            name="email"
+            autocomplete="email"
+            placeholder="e.g. sarah@company.com"
+          />
+        </div>
+
+        <div class="resume-field">
+          <label for="recruiterNote">Short note <span class="font-normal opacity-65">(optional)</span></label>
+          <textarea
+            id="recruiterNote"
+            name="note"
+            rows="2"
+            placeholder="e.g. Interested in discussing a Fullstack / Backend Engineer role."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="resume-submit">
+          Continue to WhatsApp <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <p class="resume-alt">
+        Prefer email?
+        <a href="mailto:vanhanid@gmail.com?subject=Resume%20Request%20-%20Alvan%20Hanani">vanhanid@gmail.com</a>
+      </p>
     </div>
   </div>
 

@@ -255,6 +255,81 @@
     });
   }
 
+  // Request Resume via WhatsApp Modal
+  const resumeModal = document.getElementById('resumeModal');
+  const resumeForm = document.getElementById('resumeForm');
+  const recruiterNameInput = document.getElementById('recruiterName');
+  const WHATSAPP_NUMBER = '6285155151576';
+
+  function openResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.classList.add('is-open');
+    resumeModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (recruiterNameInput) {
+      window.setTimeout(function () {
+        recruiterNameInput.focus();
+      }, 60);
+    }
+  }
+
+  function closeResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.classList.remove('is-open');
+    resumeModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-resume]').forEach(function (btn) {
+    btn.addEventListener('click', openResumeModal);
+  });
+
+  if (resumeModal) {
+    resumeModal.querySelectorAll('[data-resume-close]').forEach(function (el) {
+      el.addEventListener('click', closeResumeModal);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && resumeModal.classList.contains('is-open')) {
+        closeResumeModal();
+      }
+    });
+  }
+
+  if (resumeForm) {
+    resumeForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = (document.getElementById('recruiterName')?.value || '').trim();
+      const company = (document.getElementById('recruiterCompany')?.value || '').trim();
+      const email = (document.getElementById('recruiterEmail')?.value || '').trim();
+      const note = (document.getElementById('recruiterNote')?.value || '').trim();
+
+      if (!name) return;
+
+      const intro = company
+        ? 'Hi Alvan! I am ' + name + ' (' + company + ').'
+        : 'Hi Alvan! I am ' + name + '.';
+
+      const lines = [
+        intro,
+        'I visited your portfolio at alvanhan.github.io and would love to request your latest CV/resume.',
+      ];
+
+      if (email) {
+        lines.push('Email: ' + email);
+      }
+      if (note) {
+        lines.push('Note: ' + note);
+      }
+      lines.push('Looking forward to connecting!');
+
+      const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      closeResumeModal();
+      resumeForm.reset();
+    });
+  }
+
   // Footer year
   const yearEl = document.getElementById('year');
   if (yearEl) {
