@@ -16,7 +16,6 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -54,11 +53,8 @@
     };
   </script>
 
-  <!-- Ionicons CDN (Authentic iOS-style outline & filled icons + brand icons) -->
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-
-  <!-- Vue 3 CDN (Zero build step, reactive Web & iOS App modes) -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 
   <link rel="stylesheet" href="styles.css" />
@@ -77,11 +73,7 @@
 </head>
 <body class="bg-apple-bg text-apple-ink dark:bg-apple-darkBg dark:text-[#f5f5f7] font-sans antialiased selection:bg-apple-blue/20">
   <div id="app" v-cloak>
-    <!-- ====================================================================
-         DESKTOP WEB MODE (Clean Apple / Swiss Web App Aesthetic)
-         ==================================================================== -->
-    <div v-if="viewMode === 'web'" class="min-h-screen flex flex-col">
-      <!-- Translucent Apple-style Navbar -->
+    <div v-if="viewMode === 'web'" class="min-h-screen flex flex-col view-enter">
       <header class="sticky top-0 z-40 glass-bar border-b border-black/[0.08] dark:border-white/[0.1]">
         <div class="max-w-[1040px] mx-auto px-6 h-14 flex items-center justify-between gap-4">
           <a href="#top" class="inline-flex items-center gap-2.5 group">
@@ -100,11 +92,10 @@
           </nav>
 
           <div class="flex items-center gap-2">
-            <!-- Desktop / Mobile Switcher -->
             <div class="segmented-pill" role="group" aria-label="Switch interface mode">
               <button
                 type="button"
-                @click="setMode('web')"
+                @click="switchModeWithLoader('web')"
                 :class="['seg-pill-btn', viewMode === 'web' ? 'is-active' : '']"
                 title="Desktop Mode"
               >
@@ -113,7 +104,7 @@
               </button>
               <button
                 type="button"
-                @click="setMode('ios')"
+                @click="switchModeWithLoader('ios')"
                 :class="['seg-pill-btn', viewMode === 'ios' ? 'is-active' : '']"
                 title="Mobile Mode"
               >
@@ -144,7 +135,6 @@
       </header>
 
       <main id="top" class="flex-1">
-        <!-- Hero -->
         <section class="pt-14 pb-12 md:pt-20 md:pb-16 bg-white dark:bg-apple-darkCard border-b border-black/[0.06] dark:border-white/[0.08]">
           <div class="max-w-[1040px] mx-auto px-6">
             <div class="flex flex-col-reverse md:flex-row md:items-center justify-between gap-10 mb-12">
@@ -194,7 +184,6 @@
                 </div>
               </div>
 
-              <!-- Crisp Circular Avatar -->
               <div class="shrink-0">
                 <div class="w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shadow-sm">
                   <img
@@ -206,7 +195,6 @@
               </div>
             </div>
 
-            <!-- 4 Key Metrics -->
             <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8 border-t border-black/[0.07] dark:border-white/[0.08]">
               <div
                 v-for="m in metrics"
@@ -225,7 +213,6 @@
           </div>
         </section>
 
-        <!-- Organizations Logo Strip -->
         <section id="companies" class="py-12 md:py-14 border-b border-black/[0.06] dark:border-white/[0.08] scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
@@ -244,7 +231,6 @@
           </div>
         </section>
 
-        <!-- Selected Systems / Work -->
         <section id="work" class="py-16 md:py-20 scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -255,7 +241,6 @@
                 </p>
               </div>
 
-              <!-- Filter Pills -->
               <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter projects">
                 <button
                   v-for="f in filters"
@@ -275,7 +260,6 @@
                 :key="p.id"
                 class="rounded-2xl bg-white dark:bg-apple-darkCard border border-black/[0.06] dark:border-white/[0.08] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
               >
-                <!-- Interactive Carousel -->
                 <div class="carousel-stage">
                   <div
                     class="carousel-track"
@@ -315,7 +299,6 @@
                   </span>
                 </div>
 
-                <!-- Carousel Meta Bar -->
                 <div class="px-5 py-2.5 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-3 bg-apple-bg/50 dark:bg-white/[0.02]">
                   <span class="text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ p.caption }}</span>
                   <div class="flex items-center gap-3 shrink-0">
@@ -335,7 +318,6 @@
                   </div>
                 </div>
 
-                <!-- Project Body -->
                 <div class="p-6 md:p-7">
                   <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
                     <div>
@@ -368,7 +350,6 @@
           </div>
         </section>
 
-        <!-- Experience & Education -->
         <section id="experience" class="py-16 md:py-20 bg-white dark:bg-apple-darkCard border-y border-black/[0.06] dark:border-white/[0.08] scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6">
             <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-10">Experience</h2>
@@ -393,7 +374,6 @@
               </article>
             </div>
 
-            <!-- Education -->
             <div class="mt-14 pt-12 border-t border-black/[0.07] dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-4 md:gap-10">
               <div>
                 <h2 class="text-[22px] font-semibold tracking-[-0.02em]">Education</h2>
@@ -414,7 +394,6 @@
           </div>
         </section>
 
-        <!-- Technical Stack -->
         <section id="stack" class="py-16 md:py-20 scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6">
             <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-8">Technical Stack</h2>
@@ -440,7 +419,6 @@
           </div>
         </section>
 
-        <!-- Contact -->
         <section id="contact" class="py-16 md:py-20 bg-white dark:bg-apple-darkCard border-t border-black/[0.06] dark:border-white/[0.08] scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[320px_minmax(0,1fr)] gap-10 items-start">
             <div>
@@ -502,19 +480,14 @@
       </main>
 
       <footer class="py-7 border-t border-black/[0.06] dark:border-white/[0.08]">
-        <div class="max-w-[1040px] mx-auto px-6 flex items-center justify-between text-[12.5px] text-apple-muted dark:text-[#8e8e93]">
-          <p>© {{ currentYear }} {{ profile.name }}.</p>
+        <div class="max-w-[1040px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12.5px] text-apple-muted dark:text-[#8e8e93]">
+          <p>© {{ currentYear }} {{ profile.name }}. All rights reserved.</p>
           <a href="#top" class="hover:text-apple-ink dark:hover:text-white transition-colors">Back to top ↑</a>
         </div>
       </footer>
     </div>
 
-    <!-- ====================================================================
-         iOS MOBILE APP MODE (Authentic Apple iOS Modern-Classical UI)
-         Auto-activates full-screen on mobile browsers; sleek iPhone frame on desktop
-         ==================================================================== -->
-    <div v-else class="ios-stage">
-      <!-- Subtle desktop switcher above phone frame (hidden on real mobile screens) -->
+    <div v-else class="ios-stage view-enter">
       <div class="ios-desktop-bar">
         <span class="text-[12.5px] font-medium text-apple-muted dark:text-[#a1a1a6] inline-flex items-center gap-1.5">
           <ion-icon name="phone-portrait-outline" class="text-[15px] text-apple-iosBlue dark:text-apple-iosDarkBlue"></ion-icon>
@@ -522,11 +495,11 @@
         </span>
         <div class="flex items-center gap-2">
           <div class="segmented-pill">
-            <button type="button" @click="setMode('web')" class="seg-pill-btn">
+            <button type="button" @click="switchModeWithLoader('web')" class="seg-pill-btn">
               <ion-icon name="desktop-outline"></ion-icon>
               <span>Desktop</span>
             </button>
-            <button type="button" @click="setMode('ios')" class="seg-pill-btn is-active">
+            <button type="button" @click="switchModeWithLoader('ios')" class="seg-pill-btn is-active">
               <ion-icon name="phone-portrait-outline"></ion-icon>
               <span>Mobile</span>
             </button>
@@ -537,9 +510,7 @@
         </div>
       </div>
 
-      <!-- iPhone Shell (edge-to-edge native fullscreen on real mobile browsers) -->
       <div class="ios-device">
-        <!-- iOS Status Bar (shown in desktop preview) -->
         <div class="ios-statusbar">
           <span class="text-[12px] font-semibold tracking-tight tabular-nums">{{ clockText }}</span>
           <div class="ios-island" aria-hidden="true"></div>
@@ -550,14 +521,13 @@
           </div>
         </div>
 
-        <!-- iOS Frosted Navigation Bar -->
         <header class="ios-navbar">
           <div class="flex items-center justify-between gap-3">
             <h1 class="text-[22px] font-bold tracking-[-0.025em] leading-none">{{ iosTabTitle }}</h1>
             <div class="flex items-center gap-1.5">
               <button
                 type="button"
-                @click="setMode('web')"
+                @click="switchModeWithLoader('web')"
                 class="ios-nav-icon md:hidden"
                 title="Switch to Desktop Mode"
                 aria-label="Switch to Desktop Mode"
@@ -584,11 +554,8 @@
           </div>
         </header>
 
-        <!-- Scrollable iOS Content Area -->
         <div ref="iosScroll" class="ios-scroll">
-          <!-- TAB: HOME -->
           <div v-if="iosTab === 'home'" key="home" class="ios-screen">
-            <!-- Profile Card -->
             <div class="ios-group p-4">
               <div class="flex items-center gap-3.5 mb-3.5">
                 <div class="w-16 h-16 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shrink-0">
@@ -604,7 +571,6 @@
                 {{ profile.bio }}
               </p>
 
-              <!-- iOS Quick Actions -->
               <div class="grid grid-cols-4 gap-2">
                 <button type="button" @click="openResume()" class="ios-action-tile">
                   <ion-icon name="document-text-outline"></ion-icon>
@@ -625,7 +591,6 @@
               </div>
             </div>
 
-            <!-- 2x2 Metrics -->
             <p class="ios-section-label">Overview</p>
             <div class="grid grid-cols-2 gap-2.5">
               <div v-for="m in metrics" :key="m.label" class="ios-group p-3.5">
@@ -635,7 +600,6 @@
               </div>
             </div>
 
-            <!-- Auto-Sliding Company Carousel Marquee -->
             <p class="ios-section-label">Organizations</p>
             <div class="ios-logo-marquee" aria-label="Organizations Alvan Hanani has worked with">
               <div class="ios-logo-track">
@@ -648,7 +612,6 @@
               </div>
             </div>
 
-            <!-- Highlight Row to Work -->
             <button type="button" @click="switchIosTab('work')" class="ios-group w-full mt-4 p-4 flex items-center justify-between active:scale-[0.98] transition-transform">
               <span class="flex items-center gap-3 text-left">
                 <span class="ios-squircle bg-apple-iosBlue dark:bg-apple-iosDarkBlue text-white">
@@ -661,11 +624,13 @@
               </span>
               <ion-icon name="chevron-forward" class="text-apple-muted/60 text-[18px]"></ion-icon>
             </button>
+
+            <p class="text-center text-[11px] text-apple-muted/75 dark:text-[#8e8e93] mt-5">
+              © {{ currentYear }} {{ profile.name }}. All rights reserved.
+            </p>
           </div>
 
-          <!-- TAB: WORK -->
           <div v-else-if="iosTab === 'work'" key="work" class="ios-screen">
-            <!-- Filter Pills -->
             <div class="flex gap-1.5 overflow-x-auto pb-2 no-scrollbar">
               <button
                 v-for="f in filters"
@@ -738,7 +703,6 @@
             </div>
           </div>
 
-          <!-- TAB: CAREER -->
           <div v-else-if="iosTab === 'career'" key="career" class="ios-screen">
             <div class="ios-segmented mb-4">
               <button
@@ -789,7 +753,6 @@
             </div>
           </div>
 
-          <!-- TAB: STACK -->
           <div v-else-if="iosTab === 'stack'" key="stack" class="ios-screen space-y-3">
             <div v-for="group in stack" :key="group.category" class="ios-group p-4">
               <h3 class="text-[13px] font-semibold mb-2.5">{{ group.category }}</h3>
@@ -805,7 +768,6 @@
             </div>
           </div>
 
-          <!-- TAB: CONTACT -->
           <div v-else key="contact" class="ios-screen">
             <div class="ios-group p-4 mb-4">
               <h2 class="text-[17px] font-semibold tracking-[-0.015em] mb-1">Get in touch</h2>
@@ -873,8 +835,7 @@
           </div>
         </div>
 
-        <!-- iOS Frosted Glass Bottom Tab Bar -->
-        <nav class="ios-tabbar" aria-label="iOS App Navigation">
+        <nav class="ios-tabbar" aria-label="Mobile App Navigation">
           <button
             v-for="tab in iosTabs"
             :key="tab.id"
@@ -889,13 +850,10 @@
       </div>
     </div>
 
-    <!-- ====================================================================
-         ENTRY MODE SELECTOR (Shown once on Desktop first visit)
-         ==================================================================== -->
     <div v-if="showModeGate" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modeGateTitle">
       <div class="modal-backdrop" @click="chooseMode('web')"></div>
       <div class="modal-card max-w-[460px]">
-        <div class="flex items-center gap-3.5 mb-4">
+        <div class="flex items-center gap-3.5 mb-3.5">
           <span class="w-11 h-11 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shrink-0">
             <img :src="profile.avatar" :alt="profile.name" class="w-full h-full object-cover scale-125" />
           </span>
@@ -911,9 +869,8 @@
           Pick your preferred theme and layout to explore. You can switch anytime from the top bar.
         </p>
 
-        <!-- Step 1: Theme Picker (Live Preview) -->
         <div class="mb-4">
-          <p class="text-[11.5px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-2">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-2">
             Appearance
           </p>
           <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-apple-bg dark:bg-apple-darkElevated">
@@ -942,9 +899,8 @@
           </div>
         </div>
 
-        <!-- Step 2: Layout Picker -->
         <div>
-          <p class="text-[11.5px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-2">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-2">
             View Mode
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -969,12 +925,52 @@
             </button>
           </div>
         </div>
+
+        <div class="gate-footnote">
+          <p class="text-[11px] text-apple-muted dark:text-[#8e8e93] mb-2">
+            Handcrafted and designed from scratch with
+          </p>
+          <div class="flex flex-wrap gap-1.5 mb-2.5">
+            <span v-for="tech in builtWith" :key="tech" class="gate-tech-badge">
+              {{ tech }}
+            </span>
+          </div>
+          <p class="text-[10.5px] text-apple-muted/75 dark:text-[#6e6e73]">
+            © {{ currentYear }} {{ profile.name }}. All rights reserved.
+          </p>
+        </div>
       </div>
     </div>
 
-    <!-- ====================================================================
-         FULLSCREEN LIGHTBOX (Shared by Web & iOS App)
-         ==================================================================== -->
+    <div
+      v-if="loader.active"
+      class="apple-loader-overlay"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading view"
+    >
+      <div class="apple-loader-content">
+        <div :class="['apple-loader-avatar', loader.target === 'ios' ? 'is-squircle' : 'is-circle']">
+          <img :src="profile.avatar" :alt="profile.name" class="w-full h-full object-cover scale-125" />
+        </div>
+
+        <p class="text-[15px] font-semibold tracking-[-0.015em] mt-4">
+          {{ profile.name }}
+        </p>
+        <p class="text-[12px] text-apple-muted dark:text-[#8e8e93] mt-0.5">
+          {{ loader.target === 'ios' ? 'Launching Mobile App' : 'Preparing Desktop View' }}
+        </p>
+
+        <div v-if="loader.target === 'web'" class="apple-progress-track mt-5">
+          <div class="apple-progress-fill"></div>
+        </div>
+
+        <div v-else class="ios-spinner mt-5" aria-hidden="true">
+          <span v-for="n in 12" :key="n"></span>
+        </div>
+      </div>
+    </div>
+
     <div v-if="lightbox.open" class="modal-overlay !p-3 md:!p-6" role="dialog" aria-modal="true" aria-label="Screenshot preview">
       <div class="modal-backdrop !bg-black/90" @click="closeLightbox()"></div>
       <div class="relative z-10 w-full max-w-[1120px] flex flex-col gap-3">
@@ -1026,9 +1022,6 @@
       </div>
     </div>
 
-    <!-- ====================================================================
-         REQUEST RESUME SHEET / MODAL (WhatsApp API)
-         ==================================================================== -->
     <div v-if="resumeOpen" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
       <div class="modal-backdrop" @click="closeResume()"></div>
       <div class="modal-card max-w-[430px]">

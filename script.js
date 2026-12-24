@@ -6,14 +6,15 @@
     setup() {
       const isMobileViewport = () => window.innerWidth < 768;
 
-      // Always show Desktop / Mobile selector on initial open so visitors can choose
       const viewMode = ref(isMobileViewport() ? 'ios' : 'web');
       const showModeGate = ref(true);
-
-      // Theme: strict Light Mode default unless user explicitly picked Dark
       const isDark = ref(localStorage.getItem('site-theme') === 'dark');
 
-      // iOS App navigation & state
+      const loader = reactive({
+        active: false,
+        target: 'web',
+      });
+
       const iosTab = ref('home');
       const careerTab = ref('exp');
       const activeFilter = ref('all');
@@ -53,7 +54,6 @@
         return data.projects.filter((p) => p.category === activeFilter.value);
       });
 
-      // Carousel state per project id
       const carouselIndex = reactive({});
       data.projects.forEach((p) => {
         carouselIndex[p.id] = 0;
@@ -64,7 +64,6 @@
         carouselIndex[id] = (cur + delta + total) % total;
       }
 
-      // Lightbox state
       const lightbox = reactive({
         open: false,
         title: '',
@@ -89,7 +88,6 @@
         lightbox.index = (lightbox.index + delta + len) % len;
       }
 
-      // Request Resume WhatsApp modal
       const resumeOpen = ref(false);
       const resumeNameInput = ref(null);
       const resumeForm = reactive({
@@ -133,7 +131,6 @@
         resumeForm.note = '';
       }
 
-      // Theme & Mode helpers
       function setTheme(theme) {
         isDark.value = theme === 'dark';
         if (isDark.value) {
@@ -151,14 +148,36 @@
         setTheme(isDark.value ? 'light' : 'dark');
       }
 
-      function setMode(mode) {
-        viewMode.value = mode === 'ios' ? 'ios' : 'web';
-        sessionStorage.setItem('view-mode', viewMode.value);
+      let loaderTimer = null;
+      function transitionToMode(mode) {
+        const target = mode === 'ios' ? 'ios' : 'web';
+        if (loaderTimer) window.clearTimeout(loaderTimer);
+
         showModeGate.value = false;
+        loader.target = target;
+        loader.active = true;
+
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const duration = prefersReduced ? 120 : 620;
+
+        window.setTimeout(() => {
+          viewMode.value = target;
+          sessionStorage.setItem('view-mode', target);
+        }, Math.round(duration * 0.45));
+
+        loaderTimer = window.setTimeout(() => {
+          loader.active = false;
+        }, duration);
       }
 
       function chooseMode(mode) {
-        setMode(mode);
+        transitionToMode(mode);
+      }
+
+      function switchModeWithLoader(mode) {
+        if (viewMode.value === mode && !showModeGate.value) return;
+        transitionToMode(mode);
       }
 
       function switchIosTab(tabId) {
@@ -212,6 +231,7 @@
 
       onUnmounted(() => {
         if (clockTimer) window.clearInterval(clockTimer);
+        if (loaderTimer) window.clearTimeout(loaderTimer);
         window.removeEventListener('keydown', onKeydown);
       });
 
@@ -220,6 +240,7 @@
         viewMode,
         showModeGate,
         isDark,
+        loader,
         iosTab,
         iosTabs,
         iosTabTitle,
@@ -241,8 +262,8 @@
         submitResume,
         setTheme,
         toggleTheme,
-        setMode,
         chooseMode,
+        switchModeWithLoader,
         switchIosTab,
         iosScroll,
         copyEmail,

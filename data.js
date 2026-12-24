@@ -1,4 +1,3 @@
-// Single source of truth for both Desktop Web & iOS Mobile App modes
 window.PORTFOLIO_DATA = {
   profile: {
     name: 'Alvan Hanani',
@@ -15,6 +14,8 @@ window.PORTFOLIO_DATA = {
     linkedin: 'https://www.linkedin.com/in/alvan-hanani',
     linkedinHandle: 'linkedin.com/in/alvan-hanani',
   },
+
+  builtWith: ['Vue 3', 'Tailwind CSS', 'Ionicons', 'Vanilla CSS', 'GitHub Pages'],
 
   metrics: [
     { label: 'Users Handled', value: '12M+', sub: 'National & enterprise platforms' },
@@ -37,7 +38,7 @@ window.PORTFOLIO_DATA = {
       category: 'banking',
       company: 'PT Bank Mega Syariah',
       domain: 'Banking',
-      badge: '500K+ rows · −80% export',
+      badge: '500K+ rows · -80% export',
       title: 'Pipecore Rust Engine & Banking Portals',
       summary:
         'Built Pipecore, a custom Rust bulk Excel ingestion engine processing 500K+ rows with JSON schema validation; reengineered 4M+ streaming exports (10 min to 1 to 2 min); engineered a Pentaho Carte API ETL monitoring portal; and modernized internal Hajj, OPGD, and HR systems into Java Spring Boot & Angular.',
