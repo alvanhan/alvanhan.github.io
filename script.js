@@ -1,340 +1,256 @@
 (function () {
-  const root = document.documentElement;
-  const toggleBtn = document.getElementById('themeToggle');
-  const toggleLabel = toggleBtn ? toggleBtn.querySelector('.theme-label') : null;
+  const { createApp, reactive, ref, computed, onMounted, onUnmounted, nextTick } = Vue;
+  const data = window.PORTFOLIO_DATA;
 
-  function syncThemeButton() {
-    if (!toggleLabel) return;
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    toggleLabel.textContent = isDark ? 'Light' : 'Dark';
-  }
+  createApp({
+    setup() {
+      const isMobileViewport = () => window.innerWidth < 768;
 
-  syncThemeButton();
+      // Always show Desktop / Mobile selector on initial open so visitors can choose
+      const viewMode = ref(isMobileViewport() ? 'ios' : 'web');
+      const showModeGate = ref(true);
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', function () {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      if (isDark) {
-        root.classList.remove('dark');
-        root.removeAttribute('data-theme');
-        localStorage.setItem('site-theme', 'light');
-      } else {
-        root.classList.add('dark');
-        root.setAttribute('data-theme', 'dark');
-        localStorage.setItem('site-theme', 'dark');
-      }
-      syncThemeButton();
-    });
-  }
+      // Theme: strict Light Mode default unless user explicitly picked Dark
+      const isDark = ref(localStorage.getItem('site-theme') === 'dark');
 
-  // Copy email button
-  const copyBtn = document.getElementById('copyEmailBtn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async function () {
-      const value = copyBtn.getAttribute('data-copy');
-      if (!value) return;
+      // iOS App navigation & state
+      const iosTab = ref('home');
+      const careerTab = ref('exp');
+      const activeFilter = ref('all');
+      const iosScroll = ref(null);
+      const emailCopied = ref(false);
+      const clockText = ref('21:40');
+      const currentYear = new Date().getFullYear();
 
-      try {
-        await navigator.clipboard.writeText(value);
-        copyBtn.textContent = 'Copied';
-        copyBtn.style.borderColor = 'var(--accent)';
-        copyBtn.style.color = 'var(--accent)';
-        window.setTimeout(function () {
-          copyBtn.textContent = 'Copy';
-          copyBtn.style.borderColor = '';
-          copyBtn.style.color = '';
-        }, 1800);
-      } catch (_) {
-        window.location.href = 'mailto:' + value;
-      }
-    });
-  }
-
-  // Pop-up Lightbox Controller
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxTitle = document.getElementById('lightboxTitle');
-  const lightboxCounter = document.getElementById('lightboxCounter');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxPrev = document.getElementById('lightboxPrev');
-  const lightboxNext = document.getElementById('lightboxNext');
-
-  let lightboxState = {
-    title: '',
-    items: [],
-    index: 0,
-  };
-
-  function pad2(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function renderLightbox() {
-    if (!lightbox || !lightboxState.items.length) return;
-    const item = lightboxState.items[lightboxState.index];
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.alt;
-    lightboxTitle.textContent = lightboxState.title;
-    lightboxCounter.textContent = pad2(lightboxState.index + 1) + ' / ' + pad2(lightboxState.items.length);
-    lightboxCaption.textContent = item.alt;
-
-    const multi = lightboxState.items.length > 1;
-    lightboxPrev.style.display = multi ? 'inline-flex' : 'none';
-    lightboxNext.style.display = multi ? 'inline-flex' : 'none';
-  }
-
-  function openLightbox(title, items, startIndex) {
-    if (!lightbox || !items.length) return;
-    lightboxState = { title: title, items: items, index: startIndex };
-    renderLightbox();
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  function stepLightbox(delta) {
-    if (!lightboxState.items.length) return;
-    const len = lightboxState.items.length;
-    lightboxState.index = (lightboxState.index + delta + len) % len;
-    renderLightbox();
-  }
-
-  if (lightbox) {
-    lightbox.querySelectorAll('[data-lightbox-close]').forEach(function (el) {
-      el.addEventListener('click', closeLightbox);
-    });
-    if (lightboxPrev) lightboxPrev.addEventListener('click', function () { stepLightbox(-1); });
-    if (lightboxNext) lightboxNext.addEventListener('click', function () { stepLightbox(1); });
-
-    document.addEventListener('keydown', function (e) {
-      if (!lightbox.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
-    });
-  }
-
-  // Project Carousels
-  document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
-    const track = carousel.querySelector('.carousel-track');
-    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
-    const prevBtn = carousel.querySelector('.carousel-prev');
-    const nextBtn = carousel.querySelector('.carousel-next');
-    const dotsWrap = carousel.querySelector('.carousel-dots');
-    const counter = carousel.querySelector('.carousel-counter');
-    const title = carousel.getAttribute('data-title') || 'Project Preview';
-
-    if (!track || slides.length === 0) return;
-
-    let current = 0;
-    const items = slides.map(function (slide) {
-      const img = slide.querySelector('img');
-      return {
-        src: img ? img.getAttribute('src') : '',
-        alt: img ? img.getAttribute('alt') || title : title,
-      };
-    });
-
-    // Build pagination dots
-    const dots = [];
-    if (dotsWrap) {
-      slides.forEach(function (_, idx) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'carousel-dot' + (idx === 0 ? ' is-active' : '');
-        dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
-        dot.addEventListener('click', function () {
-          goTo(idx);
-        });
-        dotsWrap.appendChild(dot);
-        dots.push(dot);
-      });
-    }
-
-    function goTo(index) {
-      current = (index + slides.length) % slides.length;
-      track.style.transform = 'translateX(-' + current * 100 + '%)';
-      if (counter) {
-        counter.textContent = pad2(current + 1) + ' / ' + pad2(slides.length);
-      }
-      dots.forEach(function (dot, idx) {
-        dot.classList.toggle('is-active', idx === current);
-      });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        goTo(current - 1);
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        goTo(current + 1);
-      });
-    }
-
-    // Open lightbox when clicking a slide image
-    slides.forEach(function (slide, idx) {
-      slide.addEventListener('click', function () {
-        openLightbox(title, items, idx);
-      });
-    });
-
-    // Touch swipe support on mobile
-    let touchStartX = 0;
-    track.addEventListener('touchstart', function (e) {
-      touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-
-    track.addEventListener('touchend', function (e) {
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        goTo(diff < 0 ? current + 1 : current - 1);
-      }
-    }, { passive: true });
-
-    goTo(0);
-  });
-
-  // Subtle editorial reveal animation
-  const revealEls = Array.from(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && revealEls.length > 0) {
-    const revealObserver = new IntersectionObserver(
-      function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-    );
-
-    revealEls.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  } else {
-    revealEls.forEach(function (el) {
-      el.classList.add('is-visible');
-    });
-  }
-
-  // Active navigation tracking
-  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const sections = navLinks
-    .map(function (link) {
-      const id = link.getAttribute('href');
-      return id ? document.querySelector(id) : null;
-    })
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length > 0) {
-    const navObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          const id = '#' + entry.target.id;
-          navLinks.forEach(function (link) {
-            link.classList.toggle('is-active', link.getAttribute('href') === id);
-          });
-        });
-      },
-      { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
-    );
-
-    sections.forEach(function (sec) {
-      navObserver.observe(sec);
-    });
-  }
-
-  // Request Resume via WhatsApp Modal
-  const resumeModal = document.getElementById('resumeModal');
-  const resumeForm = document.getElementById('resumeForm');
-  const recruiterNameInput = document.getElementById('recruiterName');
-  const WHATSAPP_NUMBER = '6285155151576';
-
-  function openResumeModal() {
-    if (!resumeModal) return;
-    resumeModal.classList.add('is-open');
-    resumeModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    if (recruiterNameInput) {
-      window.setTimeout(function () {
-        recruiterNameInput.focus();
-      }, 60);
-    }
-  }
-
-  function closeResumeModal() {
-    if (!resumeModal) return;
-    resumeModal.classList.remove('is-open');
-    resumeModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('[data-open-resume]').forEach(function (btn) {
-    btn.addEventListener('click', openResumeModal);
-  });
-
-  if (resumeModal) {
-    resumeModal.querySelectorAll('[data-resume-close]').forEach(function (el) {
-      el.addEventListener('click', closeResumeModal);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && resumeModal.classList.contains('is-open')) {
-        closeResumeModal();
-      }
-    });
-  }
-
-  if (resumeForm) {
-    resumeForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const name = (document.getElementById('recruiterName')?.value || '').trim();
-      const company = (document.getElementById('recruiterCompany')?.value || '').trim();
-      const email = (document.getElementById('recruiterEmail')?.value || '').trim();
-      const note = (document.getElementById('recruiterNote')?.value || '').trim();
-
-      if (!name) return;
-
-      const intro = company
-        ? 'Hi Alvan! I am ' + name + ' (' + company + ').'
-        : 'Hi Alvan! I am ' + name + '.';
-
-      const lines = [
-        intro,
-        'I visited your portfolio at alvanhan.github.io and would love to request your latest CV/resume.',
+      const iosTabs = [
+        { id: 'home', label: 'Home', icon: 'home-outline', activeIcon: 'home' },
+        { id: 'work', label: 'Work', icon: 'grid-outline', activeIcon: 'grid' },
+        { id: 'career', label: 'Career', icon: 'briefcase-outline', activeIcon: 'briefcase' },
+        { id: 'stack', label: 'Stack', icon: 'layers-outline', activeIcon: 'layers' },
+        { id: 'contact', label: 'Contact', icon: 'chatbubble-ellipses-outline', activeIcon: 'chatbubble-ellipses' },
       ];
 
-      if (email) {
-        lines.push('Email: ' + email);
-      }
-      if (note) {
-        lines.push('Note: ' + note);
-      }
-      lines.push('Looking forward to connecting!');
+      const iosTabTitles = {
+        home: 'Home',
+        work: 'Selected Work',
+        career: 'Career',
+        stack: 'Tech Stack',
+        contact: 'Contact',
+      };
 
-      const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      closeResumeModal();
-      resumeForm.reset();
-    });
-  }
+      const iosTabTitle = computed(() => iosTabTitles[iosTab.value] || 'Alvan Hanani');
 
-  // Footer year
-  const yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+      const filters = [
+        { key: 'all', label: 'All' },
+        { key: 'banking', label: 'Banking' },
+        { key: 'national', label: 'National' },
+        { key: 'agency', label: 'Agency' },
+        { key: 'insurtech', label: 'Insurtech' },
+      ];
+
+      const filteredProjects = computed(() => {
+        if (activeFilter.value === 'all') return data.projects;
+        return data.projects.filter((p) => p.category === activeFilter.value);
+      });
+
+      // Carousel state per project id
+      const carouselIndex = reactive({});
+      data.projects.forEach((p) => {
+        carouselIndex[p.id] = 0;
+      });
+
+      function stepCarousel(id, delta, total) {
+        const cur = carouselIndex[id] || 0;
+        carouselIndex[id] = (cur + delta + total) % total;
+      }
+
+      // Lightbox state
+      const lightbox = reactive({
+        open: false,
+        title: '',
+        items: [],
+        index: 0,
+      });
+
+      function openLightbox(title, items, idx) {
+        lightbox.title = title;
+        lightbox.items = items;
+        lightbox.index = idx;
+        lightbox.open = true;
+      }
+
+      function closeLightbox() {
+        lightbox.open = false;
+      }
+
+      function stepLightbox(delta) {
+        const len = lightbox.items.length;
+        if (!len) return;
+        lightbox.index = (lightbox.index + delta + len) % len;
+      }
+
+      // Request Resume WhatsApp modal
+      const resumeOpen = ref(false);
+      const resumeNameInput = ref(null);
+      const resumeForm = reactive({
+        name: '',
+        company: '',
+        email: '',
+        note: '',
+      });
+
+      function openResume() {
+        resumeOpen.value = true;
+        nextTick(() => {
+          if (resumeNameInput.value) resumeNameInput.value.focus();
+        });
+      }
+
+      function closeResume() {
+        resumeOpen.value = false;
+      }
+
+      function submitResume() {
+        if (!resumeForm.name) return;
+        const intro = resumeForm.company
+          ? `Hi Alvan! I am ${resumeForm.name} (${resumeForm.company}).`
+          : `Hi Alvan! I am ${resumeForm.name}.`;
+
+        const lines = [
+          intro,
+          'I visited your portfolio at alvanhan.github.io and would love to request your latest CV/resume.',
+        ];
+        if (resumeForm.email) lines.push(`Email: ${resumeForm.email}`);
+        if (resumeForm.note) lines.push(`Note: ${resumeForm.note}`);
+        lines.push('Looking forward to connecting!');
+
+        const waUrl = `https://wa.me/${data.profile.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        closeResume();
+        resumeForm.name = '';
+        resumeForm.company = '';
+        resumeForm.email = '';
+        resumeForm.note = '';
+      }
+
+      // Theme & Mode helpers
+      function setTheme(theme) {
+        isDark.value = theme === 'dark';
+        if (isDark.value) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('site-theme', 'dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('site-theme', 'light');
+        }
+      }
+
+      function toggleTheme() {
+        setTheme(isDark.value ? 'light' : 'dark');
+      }
+
+      function setMode(mode) {
+        viewMode.value = mode === 'ios' ? 'ios' : 'web';
+        sessionStorage.setItem('view-mode', viewMode.value);
+        showModeGate.value = false;
+      }
+
+      function chooseMode(mode) {
+        setMode(mode);
+      }
+
+      function switchIosTab(tabId) {
+        iosTab.value = tabId;
+        nextTick(() => {
+          if (iosScroll.value) {
+            iosScroll.value.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+
+      async function copyEmail() {
+        try {
+          await navigator.clipboard.writeText(data.profile.email);
+          emailCopied.value = true;
+          window.setTimeout(() => {
+            emailCopied.value = false;
+          }, 1800);
+        } catch (_) {
+          window.location.href = 'mailto:' + data.profile.email;
+        }
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function updateClock() {
+        const now = new Date();
+        clockText.value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      }
+
+      function onKeydown(e) {
+        if (e.key === 'Escape') {
+          if (lightbox.open) closeLightbox();
+          else if (resumeOpen.value) closeResume();
+          else if (showModeGate.value) chooseMode('web');
+        }
+        if (lightbox.open) {
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
+        }
+      }
+
+      let clockTimer = null;
+      onMounted(() => {
+        updateClock();
+        clockTimer = window.setInterval(updateClock, 30000);
+        window.addEventListener('keydown', onKeydown);
+      });
+
+      onUnmounted(() => {
+        if (clockTimer) window.clearInterval(clockTimer);
+        window.removeEventListener('keydown', onKeydown);
+      });
+
+      return {
+        ...data,
+        viewMode,
+        showModeGate,
+        isDark,
+        iosTab,
+        iosTabs,
+        iosTabTitle,
+        careerTab,
+        activeFilter,
+        filters,
+        filteredProjects,
+        carouselIndex,
+        stepCarousel,
+        lightbox,
+        openLightbox,
+        closeLightbox,
+        stepLightbox,
+        resumeOpen,
+        resumeNameInput,
+        resumeForm,
+        openResume,
+        closeResume,
+        submitResume,
+        setTheme,
+        toggleTheme,
+        setMode,
+        chooseMode,
+        switchIosTab,
+        iosScroll,
+        copyEmail,
+        emailCopied,
+        clockText,
+        currentYear,
+        pad2,
+      };
+    },
+  }).mount('#app');
 })();
