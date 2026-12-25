@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -28,7 +28,10 @@
               'BlinkMacSystemFont',
               '"SF Pro Display"',
               '"SF Pro Text"',
+              '"Hiragino Sans"',
+              '"Hiragino Kaku Gothic ProN"',
               'Inter',
+              '"Noto Sans JP"',
               'system-ui',
               'sans-serif',
             ],
@@ -75,41 +78,54 @@
   <div id="app" v-cloak>
     <div v-if="viewMode === 'web'" class="min-h-screen flex flex-col view-enter">
       <header class="sticky top-0 z-40 glass-bar border-b border-black/[0.08] dark:border-white/[0.1]">
-        <div class="max-w-[1040px] mx-auto px-6 h-14 flex items-center justify-between gap-4">
-          <a href="#top" class="inline-flex items-center gap-2.5 group">
+        <div class="max-w-[1040px] mx-auto px-6 h-14 flex items-center justify-between gap-3">
+          <a href="#top" class="inline-flex items-center gap-2.5 group shrink-0">
             <span class="w-7 h-7 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shrink-0">
-              <img :src="profile.avatar" :alt="profile.name" class="w-full h-full object-cover scale-125" />
+              <img :src="shared.avatar" :alt="t.profile.name" class="w-full h-full object-cover scale-125" />
             </span>
-            <span class="text-[15px] font-semibold tracking-[-0.015em]">{{ profile.name }}</span>
+            <span class="text-[14.5px] font-semibold tracking-[-0.015em]">{{ t.profile.name }}</span>
           </a>
 
-          <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-apple-muted dark:text-[#a1a1a6]" aria-label="Primary">
-            <a href="#companies" class="hover:text-apple-ink dark:hover:text-white transition-colors">Companies</a>
-            <a href="#work" class="hover:text-apple-ink dark:hover:text-white transition-colors">Work</a>
-            <a href="#experience" class="hover:text-apple-ink dark:hover:text-white transition-colors">Experience</a>
-            <a href="#stack" class="hover:text-apple-ink dark:hover:text-white transition-colors">Stack</a>
-            <a href="#contact" class="hover:text-apple-ink dark:hover:text-white transition-colors">Contact</a>
+          <nav class="hidden lg:flex items-center gap-5 text-[13px] font-medium text-apple-muted dark:text-[#a1a1a6]" aria-label="Primary">
+            <a href="#companies" class="hover:text-apple-ink dark:hover:text-white transition-colors">{{ t.ui.navCompanies }}</a>
+            <a href="#work" class="hover:text-apple-ink dark:hover:text-white transition-colors">{{ t.ui.navWork }}</a>
+            <a href="#experience" class="hover:text-apple-ink dark:hover:text-white transition-colors">{{ t.ui.navExperience }}</a>
+            <a href="#stack" class="hover:text-apple-ink dark:hover:text-white transition-colors">{{ t.ui.navStack }}</a>
+            <a href="#contact" class="hover:text-apple-ink dark:hover:text-white transition-colors">{{ t.ui.navContact }}</a>
           </nav>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="lang-pill" role="group" aria-label="Select language">
+              <button
+                v-for="opt in langOptions"
+                :key="opt.code"
+                type="button"
+                @click="setLang(opt.code)"
+                :class="['lang-pill-btn', lang === opt.code ? 'is-active' : '']"
+                :title="opt.name"
+              >
+                {{ opt.short }}
+              </button>
+            </div>
+
             <div class="segmented-pill" role="group" aria-label="Switch interface mode">
               <button
                 type="button"
                 @click="switchModeWithLoader('web')"
                 :class="['seg-pill-btn', viewMode === 'web' ? 'is-active' : '']"
-                title="Desktop Mode"
+                :title="t.ui.modeDesktop"
               >
                 <ion-icon name="desktop-outline"></ion-icon>
-                <span class="hidden sm:inline">Desktop</span>
+                <span class="hidden sm:inline">{{ t.ui.modeDesktop }}</span>
               </button>
               <button
                 type="button"
                 @click="switchModeWithLoader('ios')"
                 :class="['seg-pill-btn', viewMode === 'ios' ? 'is-active' : '']"
-                title="Mobile Mode"
+                :title="t.ui.modeMobile"
               >
                 <ion-icon name="phone-portrait-outline"></ion-icon>
-                <span class="hidden sm:inline">Mobile</span>
+                <span class="hidden sm:inline">{{ t.ui.modeMobile }}</span>
               </button>
             </div>
 
@@ -118,14 +134,14 @@
               @click="openResume()"
               class="hidden sm:inline-flex items-center gap-1 text-[12px] font-medium px-3 py-1.5 rounded-full bg-apple-ink text-white dark:bg-white dark:text-apple-ink hover:opacity-90 transition-opacity"
             >
-              Resume
+              {{ t.ui.resumeBtn }}
             </button>
 
             <button
               type="button"
               @click="toggleTheme()"
               class="icon-circle-btn"
-              :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+              :title="isDark ? t.ui.gateLight : t.ui.gateDark"
               aria-label="Toggle theme"
             >
               <ion-icon :name="isDark ? 'sunny-outline' : 'moon-outline'"></ion-icon>
@@ -140,13 +156,13 @@
             <div class="flex flex-col-reverse md:flex-row md:items-center justify-between gap-10 mb-12">
               <div class="max-w-[620px]">
                 <p class="text-[13px] font-medium text-apple-blue dark:text-apple-iosDarkBlue mb-2.5">
-                  {{ profile.role }} · {{ profile.location }}
+                  {{ t.profile.role }} · {{ t.profile.location }}
                 </p>
-                <h1 class="text-[clamp(2.35rem,5vw,3.6rem)] font-semibold tracking-[-0.032em] leading-[1.06] mb-5">
-                  {{ profile.name }}
+                <h1 class="text-[clamp(2.2rem,4.8vw,3.5rem)] font-semibold tracking-[-0.032em] leading-[1.08] mb-5">
+                  {{ t.profile.name }}
                 </h1>
-                <p class="text-[17px] leading-[1.6] text-apple-muted dark:text-[#a1a1a6] mb-7">
-                  {{ profile.bio }}
+                <p class="text-[16.5px] leading-[1.65] text-apple-muted dark:text-[#a1a1a6] mb-7">
+                  {{ t.profile.bio }}
                 </p>
 
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -154,17 +170,17 @@
                     href="#work"
                     class="inline-flex items-center gap-1.5 text-[14px] font-medium px-5 py-2.5 rounded-full bg-apple-blue dark:bg-apple-iosDarkBlue text-white hover:opacity-90 transition-opacity"
                   >
-                    View Projects
+                    {{ t.ui.viewProjects }}
                   </a>
                   <button
                     type="button"
                     @click="openResume()"
                     class="inline-flex items-center gap-1.5 text-[14px] font-medium px-5 py-2.5 rounded-full bg-apple-bg dark:bg-apple-darkElevated text-apple-ink dark:text-white hover:bg-black/[0.07] dark:hover:bg-white/[0.14] transition-colors"
                   >
-                    Request Resume
+                    {{ t.ui.requestResume }}
                   </button>
                   <a
-                    :href="profile.github"
+                    :href="shared.github"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1.5 text-[14px] font-medium px-4 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:border-black/30 dark:hover:border-white/35 transition-colors"
@@ -173,7 +189,7 @@
                     GitHub
                   </a>
                   <a
-                    :href="profile.linkedin"
+                    :href="shared.linkedin"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1.5 text-[14px] font-medium px-4 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:border-black/30 dark:hover:border-white/35 transition-colors"
@@ -187,8 +203,8 @@
               <div class="shrink-0">
                 <div class="w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shadow-sm">
                   <img
-                    :src="profile.avatar"
-                    :alt="'Portrait of ' + profile.name"
+                    :src="shared.avatar"
+                    :alt="t.profile.name"
                     class="w-full h-full object-cover object-center scale-[1.18]"
                   />
                 </div>
@@ -197,7 +213,7 @@
 
             <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8 border-t border-black/[0.07] dark:border-white/[0.08]">
               <div
-                v-for="m in metrics"
+                v-for="m in t.metrics"
                 :key="m.label"
                 class="rounded-2xl bg-apple-bg dark:bg-apple-darkBg/70 p-4 border border-black/[0.04] dark:border-white/[0.06]"
               >
@@ -216,12 +232,12 @@
         <section id="companies" class="py-12 md:py-14 border-b border-black/[0.06] dark:border-white/[0.08] scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-              <h2 class="text-[19px] font-semibold tracking-[-0.02em]">Organizations I've worked with</h2>
-              <p class="text-[13px] text-apple-muted dark:text-[#8e8e93]">Banking · Agency · National Tech · Insurtech</p>
+              <h2 class="text-[19px] font-semibold tracking-[-0.02em]">{{ t.ui.orgsHeading }}</h2>
+              <p class="text-[13px] text-apple-muted dark:text-[#8e8e93]">{{ t.ui.orgsSub }}</p>
             </div>
 
             <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-              <li v-for="c in companies" :key="c.name" class="logo-tile">
+              <li v-for="c in shared.companies" :key="c.name" class="logo-tile">
                 <div class="h-12 flex items-center justify-center px-2">
                   <img :src="c.logo" :alt="c.name" loading="lazy" />
                 </div>
@@ -235,15 +251,15 @@
           <div class="max-w-[1040px] mx-auto px-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em]">Selected Work</h2>
+                <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em]">{{ t.ui.workHeading }}</h2>
                 <p class="text-[15px] text-apple-muted dark:text-[#a1a1a6] mt-1">
-                  Production platforms and backend systems. Click any screenshot to inspect in full view.
+                  {{ t.ui.workSub }}
                 </p>
               </div>
 
               <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter projects">
                 <button
-                  v-for="f in filters"
+                  v-for="f in filterItems"
                   :key="f.key"
                   type="button"
                   @click="activeFilter = f.key"
@@ -295,7 +311,7 @@
                   </button>
 
                   <span class="zoom-badge">
-                    <ion-icon name="expand-outline"></ion-icon> Zoom
+                    <ion-icon name="expand-outline"></ion-icon> {{ t.ui.zoomLabel }}
                   </span>
                 </div>
 
@@ -331,7 +347,7 @@
                     </span>
                   </div>
 
-                  <p class="text-[15px] leading-[1.65] text-apple-muted dark:text-[#a1a1a6] mb-5">
+                  <p class="text-[15px] leading-[1.68] text-apple-muted dark:text-[#a1a1a6] mb-5">
                     {{ p.summary }}
                   </p>
 
@@ -352,11 +368,11 @@
 
         <section id="experience" class="py-16 md:py-20 bg-white dark:bg-apple-darkCard border-y border-black/[0.06] dark:border-white/[0.08] scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6">
-            <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-10">Experience</h2>
+            <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-10">{{ t.ui.expHeading }}</h2>
 
             <div class="divide-y divide-black/[0.07] dark:divide-white/[0.08]">
               <article
-                v-for="exp in experiences"
+                v-for="exp in t.experiences"
                 :key="exp.company"
                 class="py-7 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-4 md:gap-10"
               >
@@ -368,7 +384,7 @@
                   </p>
                 </div>
 
-                <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.62] text-apple-muted dark:text-[#a1a1a6]">
+                <ul class="list-disc pl-5 space-y-2 text-[15px] leading-[1.65] text-apple-muted dark:text-[#a1a1a6]">
                   <li v-for="pt in exp.points" :key="pt">{{ pt }}</li>
                 </ul>
               </article>
@@ -376,18 +392,18 @@
 
             <div class="mt-14 pt-12 border-t border-black/[0.07] dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-4 md:gap-10">
               <div>
-                <h2 class="text-[22px] font-semibold tracking-[-0.02em]">Education</h2>
+                <h2 class="text-[22px] font-semibold tracking-[-0.02em]">{{ t.ui.eduHeading }}</h2>
               </div>
               <div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-                  <h3 class="text-[17px] font-semibold tracking-[-0.015em]">{{ education.degree }}</h3>
-                  <span class="text-[13px] text-apple-muted dark:text-[#8e8e93] tabular-nums">{{ education.period }}</span>
+                  <h3 class="text-[17px] font-semibold tracking-[-0.015em]">{{ t.education.degree }}</h3>
+                  <span class="text-[13px] text-apple-muted dark:text-[#8e8e93] tabular-nums">{{ t.education.period }}</span>
                 </div>
                 <p class="text-[14px] text-apple-muted dark:text-[#a1a1a6] mb-2">
-                  {{ education.school }} · {{ education.location }} · <strong class="text-apple-ink dark:text-white font-medium">GPA {{ education.gpa }}</strong>
+                  {{ t.education.school }} · {{ t.education.location }} · <strong class="text-apple-ink dark:text-white font-medium">GPA {{ t.education.gpa }}</strong>
                 </p>
-                <p class="text-[14.5px] leading-[1.65] text-apple-muted dark:text-[#a1a1a6]">
-                  {{ education.details }}
+                <p class="text-[14.5px] leading-[1.68] text-apple-muted dark:text-[#a1a1a6]">
+                  {{ t.education.details }}
                 </p>
               </div>
             </div>
@@ -396,12 +412,12 @@
 
         <section id="stack" class="py-16 md:py-20 scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6">
-            <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-8">Technical Stack</h2>
+            <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-8">{{ t.ui.stackHeading }}</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div
-                v-for="group in stack"
-                :key="group.category"
+                v-for="group in localizedStack"
+                :key="group.key"
                 class="rounded-2xl bg-white dark:bg-apple-darkCard border border-black/[0.06] dark:border-white/[0.08] p-5"
               >
                 <h3 class="text-[13px] font-semibold text-apple-ink dark:text-white mb-3">{{ group.category }}</h3>
@@ -422,10 +438,9 @@
         <section id="contact" class="py-16 md:py-20 bg-white dark:bg-apple-darkCard border-t border-black/[0.06] dark:border-white/[0.08] scroll-mt-14">
           <div class="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[320px_minmax(0,1fr)] gap-10 items-start">
             <div>
-              <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-3">Contact</h2>
-              <p class="text-[15px] leading-[1.6] text-apple-muted dark:text-[#a1a1a6] mb-5">
-                Open to discussions on backend architecture, fullstack engineering, legacy
-                modernization, and collaborations.
+              <h2 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] mb-3">{{ t.ui.contactHeading }}</h2>
+              <p class="text-[15px] leading-[1.65] text-apple-muted dark:text-[#a1a1a6] mb-5">
+                {{ t.ui.contactLead }}
               </p>
               <button
                 type="button"
@@ -433,46 +448,46 @@
                 class="inline-flex items-center gap-2 text-[14px] font-medium px-5 py-2.5 rounded-full bg-apple-blue dark:bg-apple-iosDarkBlue text-white hover:opacity-90 transition-opacity"
               >
                 <ion-icon name="logo-whatsapp" class="text-[16px]"></ion-icon>
-                Request Resume via WhatsApp
+                {{ t.ui.requestResumeWa }}
               </button>
             </div>
 
             <div class="rounded-2xl bg-apple-bg dark:bg-apple-darkBg/70 border border-black/[0.05] dark:border-white/[0.08] divide-y divide-black/[0.07] dark:divide-white/[0.08]">
               <div class="px-5 py-4 flex items-center justify-between gap-4">
-                <span class="text-[13px] text-apple-muted dark:text-[#8e8e93]">Email</span>
+                <span class="text-[13px] text-apple-muted dark:text-[#8e8e93]">{{ t.ui.emailLabel }}</span>
                 <div class="flex items-center gap-2.5">
-                  <a :href="'mailto:' + profile.email" class="text-[14px] font-medium hover:text-apple-blue dark:hover:text-apple-iosDarkBlue transition-colors">
-                    {{ profile.email }}
+                  <a :href="'mailto:' + shared.email" class="text-[14px] font-medium hover:text-apple-blue dark:hover:text-apple-iosDarkBlue transition-colors">
+                    {{ shared.email }}
                   </a>
                   <button
                     type="button"
                     @click="copyEmail()"
                     class="text-[12px] font-medium px-2.5 py-1 rounded-full bg-white dark:bg-apple-darkElevated border border-black/[0.08] dark:border-white/[0.1] hover:border-black/25 transition-colors"
                   >
-                    {{ emailCopied ? 'Copied' : 'Copy' }}
+                    {{ emailCopied ? t.ui.copiedLabel : t.ui.copyLabel }}
                   </button>
                 </div>
               </div>
 
-              <a :href="profile.github" target="_blank" rel="noopener noreferrer" class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+              <a :href="shared.github" target="_blank" rel="noopener noreferrer" class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
                 <span class="text-[13px] text-apple-muted dark:text-[#8e8e93]">GitHub</span>
                 <span class="text-[14px] font-medium inline-flex items-center gap-1.5">
-                  {{ profile.githubHandle }}
+                  {{ shared.githubHandle }}
                   <ion-icon name="open-outline" class="text-[14px] opacity-60"></ion-icon>
                 </span>
               </a>
 
-              <a :href="profile.linkedin" target="_blank" rel="noopener noreferrer" class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+              <a :href="shared.linkedin" target="_blank" rel="noopener noreferrer" class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
                 <span class="text-[13px] text-apple-muted dark:text-[#8e8e93]">LinkedIn</span>
                 <span class="text-[14px] font-medium inline-flex items-center gap-1.5">
-                  {{ profile.linkedinHandle }}
+                  {{ shared.linkedinHandle }}
                   <ion-icon name="open-outline" class="text-[14px] opacity-60"></ion-icon>
                 </span>
               </a>
 
-              <a :href="'tel:+' + profile.whatsapp" class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
-                <span class="text-[13px] text-apple-muted dark:text-[#8e8e93]">Phone / WhatsApp</span>
-                <span class="text-[14px] font-medium">{{ profile.phoneDisplay }}</span>
+              <a :href="'tel:+' + shared.whatsapp" class="px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                <span class="text-[13px] text-apple-muted dark:text-[#8e8e93]">{{ t.ui.phoneLabel }}</span>
+                <span class="text-[14px] font-medium">{{ shared.phoneDisplay }}</span>
               </a>
             </div>
           </div>
@@ -481,27 +496,36 @@
 
       <footer class="py-7 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div class="max-w-[1040px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12.5px] text-apple-muted dark:text-[#8e8e93]">
-          <p>© {{ currentYear }} {{ profile.name }}. All rights reserved.</p>
-          <a href="#top" class="hover:text-apple-ink dark:hover:text-white transition-colors">Back to top ↑</a>
+          <p>© {{ currentYear }} {{ t.profile.name }}. {{ t.ui.allRights }}</p>
+          <a href="#top" class="hover:text-apple-ink dark:hover:text-white transition-colors">{{ t.ui.backToTop }}</a>
         </div>
       </footer>
     </div>
 
     <div v-else class="ios-stage view-enter">
       <div class="ios-desktop-bar">
-        <span class="text-[12.5px] font-medium text-apple-muted dark:text-[#a1a1a6] inline-flex items-center gap-1.5">
-          <ion-icon name="phone-portrait-outline" class="text-[15px] text-apple-iosBlue dark:text-apple-iosDarkBlue"></ion-icon>
-          Mobile Preview
-        </span>
-        <div class="flex items-center gap-2">
+        <div class="lang-pill" role="group" aria-label="Select language">
+          <button
+            v-for="opt in langOptions"
+            :key="opt.code"
+            type="button"
+            @click="setLang(opt.code)"
+            :class="['lang-pill-btn', lang === opt.code ? 'is-active' : '']"
+            :title="opt.name"
+          >
+            {{ opt.short }}
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
           <div class="segmented-pill">
             <button type="button" @click="switchModeWithLoader('web')" class="seg-pill-btn">
               <ion-icon name="desktop-outline"></ion-icon>
-              <span>Desktop</span>
+              <span>{{ t.ui.modeDesktop }}</span>
             </button>
             <button type="button" @click="switchModeWithLoader('ios')" class="seg-pill-btn is-active">
               <ion-icon name="phone-portrait-outline"></ion-icon>
-              <span>Mobile</span>
+              <span>{{ t.ui.modeMobile }}</span>
             </button>
           </div>
           <button type="button" @click="toggleTheme()" class="icon-circle-btn" aria-label="Toggle theme">
@@ -522,14 +546,23 @@
         </div>
 
         <header class="ios-navbar">
-          <div class="flex items-center justify-between gap-3">
-            <h1 class="text-[22px] font-bold tracking-[-0.025em] leading-none">{{ iosTabTitle }}</h1>
-            <div class="flex items-center gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-[20px] font-bold tracking-[-0.025em] leading-none truncate">{{ iosTabTitle }}</h1>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                @click="cycleLang()"
+                class="ios-lang-btn"
+                title="Switch language"
+                aria-label="Switch language"
+              >
+                {{ activeLangShort }}
+              </button>
               <button
                 type="button"
                 @click="switchModeWithLoader('web')"
                 class="ios-nav-icon md:hidden"
-                title="Switch to Desktop Mode"
+                :title="t.ui.modeDesktop"
                 aria-label="Switch to Desktop Mode"
               >
                 <ion-icon name="desktop-outline"></ion-icon>
@@ -546,9 +579,9 @@
               <button
                 type="button"
                 @click="openResume()"
-                class="text-[12.5px] font-semibold px-3 py-1.5 rounded-full bg-apple-iosBlue dark:bg-apple-iosDarkBlue text-white active:scale-95 transition-transform"
+                class="text-[12px] font-semibold px-2.5 py-1.5 rounded-full bg-apple-iosBlue dark:bg-apple-iosDarkBlue text-white active:scale-95 transition-transform"
               >
-                CV
+                {{ t.ui.cvShort }}
               </button>
             </div>
           </div>
@@ -559,54 +592,54 @@
             <div class="ios-group p-4">
               <div class="flex items-center gap-3.5 mb-3.5">
                 <div class="w-16 h-16 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shrink-0">
-                  <img :src="profile.avatar" :alt="profile.name" class="w-full h-full object-cover scale-[1.18]" />
+                  <img :src="shared.avatar" :alt="t.profile.name" class="w-full h-full object-cover scale-[1.18]" />
                 </div>
                 <div>
-                  <h2 class="text-[19px] font-semibold tracking-[-0.02em] leading-tight">{{ profile.name }}</h2>
-                  <p class="text-[13px] text-apple-muted dark:text-[#a1a1a6] mt-0.5">{{ profile.role }}</p>
-                  <p class="text-[12px] text-apple-iosBlue dark:text-apple-iosDarkBlue font-medium mt-0.5">{{ profile.location }}</p>
+                  <h2 class="text-[18px] font-semibold tracking-[-0.02em] leading-tight">{{ t.profile.name }}</h2>
+                  <p class="text-[12.5px] text-apple-muted dark:text-[#a1a1a6] mt-0.5">{{ t.profile.role }}</p>
+                  <p class="text-[11.5px] text-apple-iosBlue dark:text-apple-iosDarkBlue font-medium mt-0.5">{{ t.profile.location }}</p>
                 </div>
               </div>
-              <p class="text-[13.5px] leading-[1.55] text-apple-muted dark:text-[#a1a1a6] mb-4">
-                {{ profile.bio }}
+              <p class="text-[13px] leading-[1.6] text-apple-muted dark:text-[#a1a1a6] mb-4">
+                {{ t.profile.bio }}
               </p>
 
               <div class="grid grid-cols-4 gap-2">
                 <button type="button" @click="openResume()" class="ios-action-tile">
                   <ion-icon name="document-text-outline"></ion-icon>
-                  <span>Resume</span>
+                  <span>{{ t.ui.resumeBtn }}</span>
                 </button>
-                <a :href="profile.github" target="_blank" rel="noopener noreferrer" class="ios-action-tile">
+                <a :href="shared.github" target="_blank" rel="noopener noreferrer" class="ios-action-tile">
                   <ion-icon name="logo-github"></ion-icon>
                   <span>GitHub</span>
                 </a>
-                <a :href="profile.linkedin" target="_blank" rel="noopener noreferrer" class="ios-action-tile">
+                <a :href="shared.linkedin" target="_blank" rel="noopener noreferrer" class="ios-action-tile">
                   <ion-icon name="logo-linkedin"></ion-icon>
                   <span>LinkedIn</span>
                 </a>
                 <button type="button" @click="switchIosTab('contact')" class="ios-action-tile">
                   <ion-icon name="mail-outline"></ion-icon>
-                  <span>Contact</span>
+                  <span>{{ t.ui.tabContact }}</span>
                 </button>
               </div>
             </div>
 
-            <p class="ios-section-label">Overview</p>
+            <p class="ios-section-label">{{ t.ui.overviewLabel }}</p>
             <div class="grid grid-cols-2 gap-2.5">
-              <div v-for="m in metrics" :key="m.label" class="ios-group p-3.5">
+              <div v-for="m in t.metrics" :key="m.label" class="ios-group p-3.5">
                 <span class="text-[11px] font-medium text-apple-muted dark:text-[#8e8e93]">{{ m.label }}</span>
                 <strong class="block text-[22px] font-semibold tracking-[-0.025em] leading-tight mt-0.5 tabular-nums">{{ m.value }}</strong>
                 <span class="block text-[11px] text-apple-muted dark:text-[#8e8e93] mt-0.5 leading-snug">{{ m.sub }}</span>
               </div>
             </div>
 
-            <p class="ios-section-label">Organizations</p>
-            <div class="ios-logo-marquee" aria-label="Organizations Alvan Hanani has worked with">
+            <p class="ios-section-label">{{ t.ui.orgsMobileLabel }}</p>
+            <div class="ios-logo-marquee" :aria-label="t.ui.orgsHeading">
               <div class="ios-logo-track">
-                <div v-for="c in companies" :key="'a-' + c.name" class="ios-logo-card">
+                <div v-for="c in shared.companies" :key="'a-' + c.name" class="ios-logo-card">
                   <img :src="c.logo" :alt="c.name" />
                 </div>
-                <div v-for="c in companies" :key="'b-' + c.name" class="ios-logo-card" aria-hidden="true">
+                <div v-for="c in shared.companies" :key="'b-' + c.name" class="ios-logo-card" aria-hidden="true">
                   <img :src="c.logo" :alt="c.name" />
                 </div>
               </div>
@@ -618,22 +651,22 @@
                   <ion-icon name="grid-outline"></ion-icon>
                 </span>
                 <span>
-                  <span class="block text-[14.5px] font-semibold">Selected Work</span>
-                  <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">Explore 5 production platforms</span>
+                  <span class="block text-[14.5px] font-semibold">{{ t.ui.workHeading }}</span>
+                  <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ t.ui.workBannerSub }}</span>
                 </span>
               </span>
               <ion-icon name="chevron-forward" class="text-apple-muted/60 text-[18px]"></ion-icon>
             </button>
 
             <p class="text-center text-[11px] text-apple-muted/75 dark:text-[#8e8e93] mt-5">
-              © {{ currentYear }} {{ profile.name }}. All rights reserved.
+              © {{ currentYear }} {{ t.profile.name }}. {{ t.ui.allRights }}
             </p>
           </div>
 
           <div v-else-if="iosTab === 'work'" key="work" class="ios-screen">
             <div class="flex gap-1.5 overflow-x-auto pb-2 no-scrollbar">
               <button
-                v-for="f in filters"
+                v-for="f in filterItems"
                 :key="f.key"
                 type="button"
                 @click="activeFilter = f.key"
@@ -688,7 +721,7 @@
                     <span class="text-[11px] text-apple-muted dark:text-[#8e8e93]">{{ p.badge }}</span>
                   </div>
                   <h3 class="text-[16px] font-semibold tracking-[-0.015em] leading-snug">{{ p.title }}</h3>
-                  <p class="text-[13px] leading-[1.55] text-apple-muted dark:text-[#a1a1a6] mt-1.5">{{ p.summary }}</p>
+                  <p class="text-[13px] leading-[1.6] text-apple-muted dark:text-[#a1a1a6] mt-1.5">{{ p.summary }}</p>
                   <div class="flex flex-wrap gap-1.5 mt-3">
                     <span
                       v-for="tag in p.tags"
@@ -710,19 +743,19 @@
                 @click="careerTab = 'exp'"
                 :class="['ios-seg-btn', careerTab === 'exp' ? 'is-active' : '']"
               >
-                Experience
+                {{ t.ui.expHeading }}
               </button>
               <button
                 type="button"
                 @click="careerTab = 'edu'"
                 :class="['ios-seg-btn', careerTab === 'edu' ? 'is-active' : '']"
               >
-                Education
+                {{ t.ui.eduHeading }}
               </button>
             </div>
 
             <div v-if="careerTab === 'exp'" class="space-y-3">
-              <article v-for="exp in experiences" :key="exp.company" class="ios-group p-4">
+              <article v-for="exp in t.experiences" :key="exp.company" class="ios-group p-4">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <h3 class="text-[15.5px] font-semibold tracking-[-0.015em]">{{ exp.role }}</h3>
@@ -732,29 +765,29 @@
                     {{ exp.period }}
                   </span>
                 </div>
-                <ul class="list-disc pl-4 mt-2.5 space-y-1.5 text-[12.5px] leading-[1.5] text-apple-muted dark:text-[#a1a1a6]">
+                <ul class="list-disc pl-4 mt-2.5 space-y-1.5 text-[12.5px] leading-[1.55] text-apple-muted dark:text-[#a1a1a6]">
                   <li v-for="pt in exp.points" :key="pt">{{ pt }}</li>
                 </ul>
               </article>
             </div>
 
             <div v-else class="ios-group p-4">
-              <p class="text-[12px] font-medium text-apple-iosBlue dark:text-apple-iosDarkBlue mb-1">{{ education.period }}</p>
-              <h3 class="text-[17px] font-semibold tracking-[-0.015em]">{{ education.degree }}</h3>
+              <p class="text-[12px] font-medium text-apple-iosBlue dark:text-apple-iosDarkBlue mb-1">{{ t.education.period }}</p>
+              <h3 class="text-[17px] font-semibold tracking-[-0.015em]">{{ t.education.degree }}</h3>
               <p class="text-[13px] text-apple-muted dark:text-[#a1a1a6] mt-0.5">
-                {{ education.school }} · {{ education.location }}
+                {{ t.education.school }} · {{ t.education.location }}
               </p>
               <span class="inline-block text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-apple-iosGroup dark:bg-apple-darkElevated mt-2.5">
-                GPA {{ education.gpa }}
+                GPA {{ t.education.gpa }}
               </span>
-              <p class="text-[13px] leading-[1.55] text-apple-muted dark:text-[#a1a1a6] mt-3">
-                {{ education.details }}
+              <p class="text-[13px] leading-[1.6] text-apple-muted dark:text-[#a1a1a6] mt-3">
+                {{ t.education.details }}
               </p>
             </div>
           </div>
 
           <div v-else-if="iosTab === 'stack'" key="stack" class="ios-screen space-y-3">
-            <div v-for="group in stack" :key="group.category" class="ios-group p-4">
+            <div v-for="group in localizedStack" :key="group.key" class="ios-group p-4">
               <h3 class="text-[13px] font-semibold mb-2.5">{{ group.category }}</h3>
               <div class="flex flex-wrap gap-1.5">
                 <span
@@ -770,9 +803,9 @@
 
           <div v-else key="contact" class="ios-screen">
             <div class="ios-group p-4 mb-4">
-              <h2 class="text-[17px] font-semibold tracking-[-0.015em] mb-1">Get in touch</h2>
-              <p class="text-[13px] leading-[1.5] text-apple-muted dark:text-[#a1a1a6] mb-3.5">
-                Available for backend architecture, fullstack engineering, and technical collaborations.
+              <h2 class="text-[17px] font-semibold tracking-[-0.015em] mb-1">{{ t.ui.getInTouch }}</h2>
+              <p class="text-[13px] leading-[1.55] text-apple-muted dark:text-[#a1a1a6] mb-3.5">
+                {{ t.ui.contactMobileLead }}
               </p>
               <button
                 type="button"
@@ -780,37 +813,37 @@
                 class="w-full py-2.5 px-4 rounded-xl bg-apple-iosBlue dark:bg-apple-iosDarkBlue text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
               >
                 <ion-icon name="logo-whatsapp" class="text-[17px]"></ion-icon>
-                Request Resume via WhatsApp
+                {{ t.ui.requestResumeWa }}
               </button>
             </div>
 
-            <p class="ios-section-label">Direct Links</p>
+            <p class="ios-section-label">{{ t.ui.directLinks }}</p>
             <div class="ios-group divide-y divide-black/[0.07] dark:divide-white/[0.08] overflow-hidden">
               <button type="button" @click="copyEmail()" class="ios-list-row w-full text-left">
                 <span class="flex items-center gap-3">
                   <span class="ios-squircle bg-[#007aff] text-white"><ion-icon name="mail"></ion-icon></span>
                   <span>
-                    <span class="block text-[14px] font-medium">Email</span>
-                    <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ profile.email }}</span>
+                    <span class="block text-[14px] font-medium">{{ t.ui.emailLabel }}</span>
+                    <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ shared.email }}</span>
                   </span>
                 </span>
                 <span class="text-[12px] font-medium text-apple-iosBlue dark:text-apple-iosDarkBlue">
-                  {{ emailCopied ? 'Copied' : 'Copy' }}
+                  {{ emailCopied ? t.ui.copiedLabel : t.ui.copyLabel }}
                 </span>
               </button>
 
-              <a :href="profile.github" target="_blank" rel="noopener noreferrer" class="ios-list-row">
+              <a :href="shared.github" target="_blank" rel="noopener noreferrer" class="ios-list-row">
                 <span class="flex items-center gap-3">
                   <span class="ios-squircle bg-[#24292e] text-white"><ion-icon name="logo-github"></ion-icon></span>
                   <span>
                     <span class="block text-[14px] font-medium">GitHub</span>
-                    <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ profile.githubHandle }}</span>
+                    <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ shared.githubHandle }}</span>
                   </span>
                 </span>
                 <ion-icon name="chevron-forward" class="text-apple-muted/60 text-[16px]"></ion-icon>
               </a>
 
-              <a :href="profile.linkedin" target="_blank" rel="noopener noreferrer" class="ios-list-row">
+              <a :href="shared.linkedin" target="_blank" rel="noopener noreferrer" class="ios-list-row">
                 <span class="flex items-center gap-3">
                   <span class="ios-squircle bg-[#0a66c2] text-white"><ion-icon name="logo-linkedin"></ion-icon></span>
                   <span>
@@ -821,12 +854,12 @@
                 <ion-icon name="chevron-forward" class="text-apple-muted/60 text-[16px]"></ion-icon>
               </a>
 
-              <a :href="'tel:+' + profile.whatsapp" class="ios-list-row">
+              <a :href="'tel:+' + shared.whatsapp" class="ios-list-row">
                 <span class="flex items-center gap-3">
                   <span class="ios-squircle bg-[#34c759] text-white"><ion-icon name="call"></ion-icon></span>
                   <span>
-                    <span class="block text-[14px] font-medium">Phone / WhatsApp</span>
-                    <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ profile.phoneDisplay }}</span>
+                    <span class="block text-[14px] font-medium">{{ t.ui.phoneLabel }}</span>
+                    <span class="block text-[12px] text-apple-muted dark:text-[#8e8e93]">{{ shared.phoneDisplay }}</span>
                   </span>
                 </span>
                 <ion-icon name="chevron-forward" class="text-apple-muted/60 text-[16px]"></ion-icon>
@@ -852,65 +885,87 @@
 
     <div v-if="showModeGate" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modeGateTitle">
       <div class="modal-backdrop" @click="chooseMode('web')"></div>
-      <div class="modal-card max-w-[460px]">
-        <div class="flex items-center gap-3.5 mb-3.5">
+      <div class="modal-card max-w-[470px]">
+        <div class="flex items-center gap-3.5 mb-3">
           <span class="w-11 h-11 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/15 shrink-0">
-            <img :src="profile.avatar" :alt="profile.name" class="w-full h-full object-cover scale-125" />
+            <img :src="shared.avatar" :alt="t.profile.name" class="w-full h-full object-cover scale-125" />
           </span>
           <div>
-            <p class="text-[12px] font-medium text-apple-blue dark:text-apple-iosDarkBlue">{{ profile.name }}</p>
+            <p class="text-[12px] font-medium text-apple-blue dark:text-apple-iosDarkBlue">{{ t.profile.name }}</p>
             <h2 id="modeGateTitle" class="text-[19px] font-semibold tracking-[-0.02em] leading-tight">
-              Choose how to explore
+              {{ t.ui.gateTitle }}
             </h2>
           </div>
         </div>
 
-        <p class="text-[13.5px] leading-[1.55] text-apple-muted dark:text-[#a1a1a6] mb-4">
-          Pick your preferred theme and layout to explore. You can switch anytime from the top bar.
+        <p class="text-[13px] leading-[1.55] text-apple-muted dark:text-[#a1a1a6] mb-4">
+          {{ t.ui.gateSub }}
         </p>
 
-        <div class="mb-4">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-2">
-            Appearance
+        <div class="mb-3.5">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-1.5">
+            {{ t.ui.gateLanguage }}
           </p>
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-apple-bg dark:bg-apple-darkElevated">
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-apple-bg dark:bg-apple-darkElevated">
+            <button
+              v-for="opt in langOptions"
+              :key="opt.code"
+              type="button"
+              @click="setLang(opt.code)"
+              :class="[
+                'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-[12.5px] font-medium transition-all cursor-pointer',
+                lang === opt.code
+                  ? 'bg-white dark:bg-[#3a3a3c] text-apple-ink dark:text-white shadow-sm'
+                  : 'text-apple-muted dark:text-[#a1a1a6] hover:text-apple-ink dark:hover:text-white'
+              ]"
+            >
+              <span>{{ opt.name }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3.5">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-1.5">
+            {{ t.ui.gateAppearance }}
+          </p>
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-apple-bg dark:bg-apple-darkElevated">
             <button
               type="button"
               @click="setTheme('light')"
               :class="[
-                'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[13px] font-medium transition-all cursor-pointer',
+                'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[12.5px] font-medium transition-all cursor-pointer',
                 !isDark ? 'bg-white text-apple-ink shadow-sm' : 'text-[#a1a1a6] hover:text-white'
               ]"
             >
-              <ion-icon name="sunny-outline" class="text-[16px]"></ion-icon>
-              Light
+              <ion-icon name="sunny-outline" class="text-[15px]"></ion-icon>
+              {{ t.ui.gateLight }}
             </button>
             <button
               type="button"
               @click="setTheme('dark')"
               :class="[
-                'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[13px] font-medium transition-all cursor-pointer',
+                'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[12.5px] font-medium transition-all cursor-pointer',
                 isDark ? 'bg-[#3a3a3c] text-white shadow-sm' : 'text-apple-muted hover:text-apple-ink'
               ]"
             >
-              <ion-icon name="moon-outline" class="text-[16px]"></ion-icon>
-              Dark
+              <ion-icon name="moon-outline" class="text-[15px]"></ion-icon>
+              {{ t.ui.gateDark }}
             </button>
           </div>
         </div>
 
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-2">
-            View Mode
+          <p class="text-[11px] font-semibold uppercase tracking-[0.04em] text-apple-muted dark:text-[#8e8e93] mb-1.5">
+            {{ t.ui.gateViewMode }}
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button type="button" @click="chooseMode('web')" class="gate-choice">
               <span class="gate-choice-icon">
                 <ion-icon name="desktop-outline"></ion-icon>
               </span>
-              <span class="text-[15px] font-semibold">Desktop</span>
-              <span class="text-[12px] text-apple-muted dark:text-[#8e8e93] leading-snug">
-                Full-width layout &amp; galleries
+              <span class="text-[14.5px] font-semibold">{{ t.ui.modeDesktop }}</span>
+              <span class="text-[11.5px] text-apple-muted dark:text-[#8e8e93] leading-snug">
+                {{ t.ui.gateDesktopDesc }}
               </span>
             </button>
 
@@ -918,9 +973,9 @@
               <span class="gate-choice-icon">
                 <ion-icon name="phone-portrait-outline"></ion-icon>
               </span>
-              <span class="text-[15px] font-semibold">Mobile</span>
-              <span class="text-[12px] text-apple-muted dark:text-[#8e8e93] leading-snug">
-                Interactive app with bottom tabs
+              <span class="text-[14.5px] font-semibold">{{ t.ui.modeMobile }}</span>
+              <span class="text-[11.5px] text-apple-muted dark:text-[#8e8e93] leading-snug">
+                {{ t.ui.gateMobileDesc }}
               </span>
             </button>
           </div>
@@ -928,15 +983,15 @@
 
         <div class="gate-footnote">
           <p class="text-[11px] text-apple-muted dark:text-[#8e8e93] mb-2">
-            Handcrafted and designed from scratch with
+            {{ t.ui.gateBuiltWith }}
           </p>
           <div class="flex flex-wrap gap-1.5 mb-2.5">
-            <span v-for="tech in builtWith" :key="tech" class="gate-tech-badge">
+            <span v-for="tech in shared.builtWith" :key="tech" class="gate-tech-badge">
               {{ tech }}
             </span>
           </div>
           <p class="text-[10.5px] text-apple-muted/75 dark:text-[#6e6e73]">
-            © {{ currentYear }} {{ profile.name }}. All rights reserved.
+            © {{ currentYear }} {{ t.profile.name }}. {{ t.ui.allRights }}
           </p>
         </div>
       </div>
@@ -951,14 +1006,14 @@
     >
       <div class="apple-loader-content">
         <div :class="['apple-loader-avatar', loader.target === 'ios' ? 'is-squircle' : 'is-circle']">
-          <img :src="profile.avatar" :alt="profile.name" class="w-full h-full object-cover scale-125" />
+          <img :src="shared.avatar" :alt="t.profile.name" class="w-full h-full object-cover scale-125" />
         </div>
 
         <p class="text-[15px] font-semibold tracking-[-0.015em] mt-4">
-          {{ profile.name }}
+          {{ t.profile.name }}
         </p>
         <p class="text-[12px] text-apple-muted dark:text-[#8e8e93] mt-0.5">
-          {{ loader.target === 'ios' ? 'Launching Mobile App' : 'Preparing Desktop View' }}
+          {{ loader.target === 'ios' ? t.ui.loaderMobile : t.ui.loaderDesktop }}
         </p>
 
         <div v-if="loader.target === 'web'" class="apple-progress-track mt-5">
@@ -986,7 +1041,7 @@
             @click="closeLightbox()"
             class="inline-flex items-center gap-1 text-[13px] font-medium px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors"
           >
-            <ion-icon name="close-outline" class="text-[17px]"></ion-icon> Close
+            <ion-icon name="close-outline" class="text-[17px]"></ion-icon> {{ t.ui.closeLabel }}
           </button>
         </div>
 
@@ -1027,8 +1082,8 @@
       <div class="modal-card max-w-[430px]">
         <div class="flex items-start justify-between gap-3 mb-2">
           <div>
-            <p class="text-[12px] font-medium text-apple-blue dark:text-apple-iosDarkBlue">Resume &amp; CV</p>
-            <h2 id="resumeTitle" class="text-[20px] font-semibold tracking-[-0.02em]">Request my latest CV</h2>
+            <p class="text-[12px] font-medium text-apple-blue dark:text-apple-iosDarkBlue">{{ t.ui.resumeModalEyebrow }}</p>
+            <h2 id="resumeTitle" class="text-[20px] font-semibold tracking-[-0.02em]">{{ t.ui.resumeModalTitle }}</h2>
           </div>
           <button type="button" @click="closeResume()" class="icon-circle-btn" aria-label="Close">
             <ion-icon name="close-outline"></ion-icon>
@@ -1036,52 +1091,52 @@
         </div>
 
         <p class="text-[13.5px] text-apple-muted dark:text-[#a1a1a6] mb-4">
-          Introduce yourself briefly and I will send my latest CV directly via WhatsApp.
+          {{ t.ui.resumeModalSub }}
         </p>
 
         <form @submit.prevent="submitResume()" class="space-y-3">
           <div>
-            <label for="recName" class="ios-input-label">Your name *</label>
+            <label for="recName" class="ios-input-label">{{ t.ui.fieldName }}</label>
             <input
               id="recName"
               ref="resumeNameInput"
               v-model.trim="resumeForm.name"
               type="text"
               required
-              placeholder="e.g. Sarah Wijaya"
+              :placeholder="t.ui.fieldNamePlaceholder"
               class="ios-input"
             />
           </div>
 
           <div>
-            <label for="recCompany" class="ios-input-label">Company / role (optional)</label>
+            <label for="recCompany" class="ios-input-label">{{ t.ui.fieldCompany }}</label>
             <input
               id="recCompany"
               v-model.trim="resumeForm.company"
               type="text"
-              placeholder="e.g. Tech Recruiter at Acme"
+              :placeholder="t.ui.fieldCompanyPlaceholder"
               class="ios-input"
             />
           </div>
 
           <div>
-            <label for="recEmail" class="ios-input-label">Email (optional, if you'd like PDF emailed)</label>
+            <label for="recEmail" class="ios-input-label">{{ t.ui.fieldEmail }}</label>
             <input
               id="recEmail"
               v-model.trim="resumeForm.email"
               type="email"
-              placeholder="e.g. sarah@company.com"
+              :placeholder="t.ui.fieldEmailPlaceholder"
               class="ios-input"
             />
           </div>
 
           <div>
-            <label for="recNote" class="ios-input-label">Short note (optional)</label>
+            <label for="recNote" class="ios-input-label">{{ t.ui.fieldNote }}</label>
             <textarea
               id="recNote"
               v-model.trim="resumeForm.note"
               rows="2"
-              placeholder="e.g. Interested in discussing a Fullstack / Backend role."
+              :placeholder="t.ui.fieldNotePlaceholder"
               class="ios-input"
             ></textarea>
           </div>
@@ -1091,14 +1146,14 @@
             class="w-full py-2.5 px-4 rounded-xl bg-apple-blue dark:bg-apple-iosDarkBlue text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
           >
             <ion-icon name="logo-whatsapp" class="text-[17px]"></ion-icon>
-            Continue to WhatsApp
+            {{ t.ui.submitWa }}
           </button>
         </form>
 
         <p class="text-center text-[12px] text-apple-muted dark:text-[#8e8e93] mt-3.5">
-          Prefer email?
-          <a :href="'mailto:' + profile.email + '?subject=Resume%20Request%20-%20Alvan%20Hanani'" class="text-apple-blue dark:text-apple-iosDarkBlue underline underline-offset-2">
-            {{ profile.email }}
+          {{ t.ui.preferEmail }}
+          <a :href="'mailto:' + shared.email + '?subject=Resume%20Request%20-%20Alvan%20Hanani'" class="text-apple-blue dark:text-apple-iosDarkBlue underline underline-offset-2">
+            {{ shared.email }}
           </a>
         </p>
       </div>

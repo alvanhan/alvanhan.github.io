@@ -1,14 +1,67 @@
 (function () {
-  const { createApp, reactive, ref, computed, onMounted, onUnmounted, nextTick } = Vue;
-  const data = window.PORTFOLIO_DATA;
+  const { createApp, reactive, ref, computed, watch, onMounted, onUnmounted, nextTick } = Vue;
+  const shared = window.PORTFOLIO_SHARED;
+  const locales = window.PORTFOLIO_LOCALES;
+
+  function detectInitialLang() {
+    const saved = localStorage.getItem('site-lang');
+    if (saved && locales[saved]) return saved;
+
+    const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || 'en'];
+
+    for (let i = 0; i < browserLangs.length; i++) {
+      const code = String(browserLangs[i] || '').toLowerCase();
+      if (code.startsWith('ja')) return 'ja';
+      if (code.startsWith('id') || code.startsWith('in')) return 'id';
+      if (code.startsWith('en')) return 'en';
+    }
+    return 'en';
+  }
 
   createApp({
     setup() {
       const isMobileViewport = () => window.innerWidth < 768;
 
+      const lang = ref(detectInitialLang());
       const viewMode = ref(isMobileViewport() ? 'ios' : 'web');
       const showModeGate = ref(true);
       const isDark = ref(localStorage.getItem('site-theme') === 'dark');
+
+      const langOptions = [
+        { code: 'en', short: 'EN', name: 'English' },
+        { code: 'id', short: 'ID', name: 'Indonesia' },
+        { code: 'ja', short: '日本語', name: '日本語' },
+      ];
+
+      const t = computed(() => locales[lang.value] || locales.en);
+
+      const activeLangShort = computed(() => {
+        const found = langOptions.find((o) => o.code === lang.value);
+        return found ? found.short : 'EN';
+      });
+
+      function syncDocumentLocale() {
+        document.documentElement.lang = lang.value;
+        document.title = t.value.pageTitle;
+      }
+
+      watch(lang, () => {
+        syncDocumentLocale();
+      });
+
+      function setLang(code) {
+        if (!locales[code]) return;
+        lang.value = code;
+        localStorage.setItem('site-lang', code);
+      }
+
+      function cycleLang() {
+        const order = ['en', 'id', 'ja'];
+        const nextIdx = (order.indexOf(lang.value) + 1) % order.length;
+        setLang(order[nextIdx]);
+      }
 
       const loader = reactive({
         active: false,
@@ -23,40 +76,64 @@
       const clockText = ref('21:40');
       const currentYear = new Date().getFullYear();
 
-      const iosTabs = [
-        { id: 'home', label: 'Home', icon: 'home-outline', activeIcon: 'home' },
-        { id: 'work', label: 'Work', icon: 'grid-outline', activeIcon: 'grid' },
-        { id: 'career', label: 'Career', icon: 'briefcase-outline', activeIcon: 'briefcase' },
-        { id: 'stack', label: 'Stack', icon: 'layers-outline', activeIcon: 'layers' },
-        { id: 'contact', label: 'Contact', icon: 'chatbubble-ellipses-outline', activeIcon: 'chatbubble-ellipses' },
-      ];
+      const iosTabs = computed(() => [
+        { id: 'home', label: t.value.ui.tabHome, icon: 'home-outline', activeIcon: 'home' },
+        { id: 'work', label: t.value.ui.tabWork, icon: 'grid-outline', activeIcon: 'grid' },
+        { id: 'career', label: t.value.ui.tabCareer, icon: 'briefcase-outline', activeIcon: 'briefcase' },
+        { id: 'stack', label: t.value.ui.tabStack, icon: 'layers-outline', activeIcon: 'layers' },
+        { id: 'contact', label: t.value.ui.tabContact, icon: 'chatbubble-ellipses-outline', activeIcon: 'chatbubble-ellipses' },
+      ]);
 
-      const iosTabTitles = {
-        home: 'Home',
-        work: 'Selected Work',
-        career: 'Career',
-        stack: 'Tech Stack',
-        contact: 'Contact',
-      };
-
-      const iosTabTitle = computed(() => iosTabTitles[iosTab.value] || 'Alvan Hanani');
-
-      const filters = [
-        { key: 'all', label: 'All' },
-        { key: 'banking', label: 'Banking' },
-        { key: 'national', label: 'National' },
-        { key: 'agency', label: 'Agency' },
-        { key: 'insurtech', label: 'Insurtech' },
-      ];
-
-      const filteredProjects = computed(() => {
-        if (activeFilter.value === 'all') return data.projects;
-        return data.projects.filter((p) => p.category === activeFilter.value);
+      const iosTabTitle = computed(() => {
+        const map = {
+          home: t.value.ui.tabTitleHome,
+          work: t.value.ui.tabTitleWork,
+          career: t.value.ui.tabTitleCareer,
+          stack: t.value.ui.tabTitleStack,
+          contact: t.value.ui.tabTitleContact,
+        };
+        return map[iosTab.value] || t.value.profile.name;
       });
 
+      const filterItems = computed(() => [
+        { key: 'all', label: t.value.ui.filters.all },
+        { key: 'banking', label: t.value.ui.filters.banking },
+        { key: 'national', label: t.value.ui.filters.national },
+        { key: 'agency', label: t.value.ui.filters.agency },
+        { key: 'insurtech', label: t.value.ui.filters.insurtech },
+      ]);
+
+      const localizedProjects = computed(() =>
+        t.value.projects.map((p) => {
+          const media = shared.projectMedia[p.id];
+          return {
+            ...p,
+            category: media.category,
+            tags: media.tags,
+            images: media.images.map((src, idx) => ({
+              src,
+              alt: (p.alts && p.alts[idx]) || p.title,
+            })),
+          };
+        })
+      );
+
+      const filteredProjects = computed(() => {
+        if (activeFilter.value === 'all') return localizedProjects.value;
+        return localizedProjects.value.filter((p) => p.category === activeFilter.value);
+      });
+
+      const localizedStack = computed(() =>
+        t.value.stackCategories.map((c) => ({
+          key: c.key,
+          category: c.category,
+          items: shared.stackItems[c.key] || [],
+        }))
+      );
+
       const carouselIndex = reactive({});
-      data.projects.forEach((p) => {
-        carouselIndex[p.id] = 0;
+      Object.keys(shared.projectMedia).forEach((id) => {
+        carouselIndex[id] = 0;
       });
 
       function stepCarousel(id, delta, total) {
@@ -110,19 +187,17 @@
 
       function submitResume() {
         if (!resumeForm.name) return;
+        const ui = t.value.ui;
         const intro = resumeForm.company
-          ? `Hi Alvan! I am ${resumeForm.name} (${resumeForm.company}).`
-          : `Hi Alvan! I am ${resumeForm.name}.`;
+          ? ui.waIntroWithCompany.replace('{name}', resumeForm.name).replace('{company}', resumeForm.company)
+          : ui.waIntroSolo.replace('{name}', resumeForm.name);
 
-        const lines = [
-          intro,
-          'I visited your portfolio at alvanhan.github.io and would love to request your latest CV/resume.',
-        ];
-        if (resumeForm.email) lines.push(`Email: ${resumeForm.email}`);
-        if (resumeForm.note) lines.push(`Note: ${resumeForm.note}`);
-        lines.push('Looking forward to connecting!');
+        const lines = [intro, ui.waBody];
+        if (resumeForm.email) lines.push(ui.waEmailPrefix + resumeForm.email);
+        if (resumeForm.note) lines.push(ui.waNotePrefix + resumeForm.note);
+        lines.push(ui.waClosing);
 
-        const waUrl = `https://wa.me/${data.profile.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+        const waUrl = `https://wa.me/${shared.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         closeResume();
         resumeForm.name = '';
@@ -191,13 +266,13 @@
 
       async function copyEmail() {
         try {
-          await navigator.clipboard.writeText(data.profile.email);
+          await navigator.clipboard.writeText(shared.email);
           emailCopied.value = true;
           window.setTimeout(() => {
             emailCopied.value = false;
           }, 1800);
         } catch (_) {
-          window.location.href = 'mailto:' + data.profile.email;
+          window.location.href = 'mailto:' + shared.email;
         }
       }
 
@@ -224,6 +299,7 @@
 
       let clockTimer = null;
       onMounted(() => {
+        syncDocumentLocale();
         updateClock();
         clockTimer = window.setInterval(updateClock, 30000);
         window.addEventListener('keydown', onKeydown);
@@ -236,7 +312,13 @@
       });
 
       return {
-        ...data,
+        shared,
+        lang,
+        langOptions,
+        activeLangShort,
+        t,
+        setLang,
+        cycleLang,
         viewMode,
         showModeGate,
         isDark,
@@ -246,8 +328,9 @@
         iosTabTitle,
         careerTab,
         activeFilter,
-        filters,
+        filterItems,
         filteredProjects,
+        localizedStack,
         carouselIndex,
         stepCarousel,
         lightbox,
